@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#111827" />
   <title>The Marshall | منصة الامتحانات</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
   <style>
     :root{--ink:#111827;--muted:#64748b;--gold:#f3b43f;--line:#e5e7eb;--paper:#fff;--bg:#f4f6f8;--red:#b91c1c;--green:#047857}
@@ -48,7 +47,15 @@
   const fmtDate = v => v ? new Date(v).toLocaleString('ar-EG') : 'غير محدد';
   const dateGate = exam => { const now=Date.now(), open=exam.open_at?new Date(exam.open_at).getTime():0, close=exam.close_at?new Date(exam.close_at).getTime():Infinity; if(open && now<open) return `الامتحان سيفتح في ${fmtDate(exam.open_at)}.`; if(close && now>close) return 'انتهى موعد هذا الامتحان.'; return ''; };
   async function loadExams(){
-    if(!db){showStatus('الموقع يحتاج إعداد قاعدة بيانات Supabase قبل استقبال الامتحانات. راجع README.md.','error');return;}
+    if(!db && window.marshallSupabaseReady){
+      try { db = await window.marshallSupabaseReady; }
+      catch(error) {
+        showStatus('تعذر بدء الاتصال بقاعدة البيانات: ' + (error.message || 'تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.'), 'error');
+        $('exams').innerHTML='';
+        return;
+      }
+    }
+    if(!db){showStatus('تعذر تهيئة اتصال Supabase. أعد تحميل الصفحة وحاول مرة أخرى.','error');return;}
     hideStatus(); $('exams').innerHTML='<p class="muted">جارٍ تحميل الامتحانات...</p>';
     const {data,error}=await db.from('exams').select(SELECT_FIELDS).eq('status','published').order('created_at',{ascending:false});
     if(error){showStatus('تعذر تحميل الامتحانات: '+error.message,'error');$('exams').innerHTML='';return;}
