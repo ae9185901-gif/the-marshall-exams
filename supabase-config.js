@@ -1,8 +1,8 @@
 // Public browser configuration. Use the Supabase publishable key only.
 // NEVER put the service_role/secret key in this file or in GitHub.
 (() => {
-  const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL_HERE';
-  const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
+  const SUPABASE_URL = 'https://aygtkilpdhwxbedrfhsp.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KsTqYwg6TYA32Oe0e-0U_A_d1eeDA6N';
   const ready = SUPABASE_URL.startsWith('https://') &&
     !SUPABASE_URL.includes('PASTE_') &&
     SUPABASE_PUBLISHABLE_KEY.length > 20 &&
