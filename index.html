@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>The Marshall | منصة الامتحانات</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <style>
+    :root{--ink:#111827;--muted:#64748b;--gold:#f3b43f;--line:#e5e7eb;--paper:#fff;--bg:#f4f6f8;--red:#b91c1c;--green:#047857}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{width:min(960px,calc(100% - 32px));margin:0 auto}
+    .top{background:#111827;color:#fff;padding:18px 0;border-bottom:4px solid var(--gold)}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}.brand small{display:block;color:#cbd5e1;font-size:12px}.brand strong{font-size:19px}
+    .hero{margin:28px 0 20px;background:linear-gradient(125deg,#111827,#273449);color:#fff;border-radius:22px;padding:28px}.hero .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.1em}.hero h1{font-size:clamp(24px,4vw,36px);margin:5px 0}.hero p{color:#cbd5e1;margin:4px 0 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 20px #0f172a08;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.exam-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:7px}.exam-card h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:800;background:var(--ink);color:#fff}.btn.gold{background:var(--gold);color:#111827}.btn.ghost{background:#f1f5f9;color:#111827}.btn:disabled{opacity:.55;cursor:not-allowed}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:800}.field input,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:11px 12px;background:white;outline:none}.field input:focus,.field textarea:focus{border-color:#d59b27;box-shadow:0 0 0 3px #f3b43f2a}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{padding:5px 10px;border-radius:99px;background:#fef3c7;color:#854d0e;font-size:12px;font-weight:800}.section{margin:18px 0}.section-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}.passage{background:#fff8e7;border-right:4px solid var(--gold);padding:16px;border-radius:12px;white-space:pre-wrap;margin:14px 0}.question{padding:15px 0;border-bottom:1px solid #eef0f3}.question:last-child{border-bottom:0}.question p{white-space:pre-wrap;font-weight:650;margin:0 0 11px}.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid #e5e7eb;border-radius:10px;margin:7px 0;cursor:pointer;background:#fff}.option:has(input:checked){border-color:#d59b27;background:#fffbeb}.option input{margin-top:5px;accent-color:#b7791f}.answer-input{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:11px 12px;outline:none}.answer-input:focus{border-color:#d59b27;box-shadow:0 0 0 3px #f3b43f2a}.progress-shell{height:7px;background:#e5e7eb;border-radius:99px;overflow:hidden;flex:1}.progress{height:100%;background:var(--gold);width:0;transition:width .2s}.stickybar{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}.notice{padding:13px 15px;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:13px}.error{background:#fef2f2;color:#991b1b}.success{background:#ecfdf5;color:#065f46}.footer{padding:30px 0;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:600px){.hero{padding:22px}.card{padding:17px}.wrap{width:min(100% - 22px,960px)}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap brand"><div class="mark">M</div><div><strong>The Marshall</strong><small>English Language • Exam Portal</small></div></div></header>
+  <main class="wrap" id="app">
+    <section class="hero"><div class="eyebrow">THE MARSHALL • STUDENT PORTAL</div><h1>منصة الامتحانات</h1><p>اختر الامتحان المعلن، اقرأ التعليمات جيدًا، ثم ابدأ الحل.</p></section>
+    <div id="status" class="notice hidden"></div>
+    <section id="exam-list" class="card"><div class="row"><div><h2 style="margin:0">الامتحانات المتاحة</h2><div class="muted">اختر الامتحان الذي تريد حله.</div></div><button class="btn ghost" id="refresh-list">تحديث</button></div><div id="exams" class="grid" style="margin-top:18px"></div></section>
+    <section id="student-login" class="card hidden">
+      <div class="row"><div><span class="pill">امتحان منشور</span><h2 id="exam-title-login" style="margin:10px 0 0"></h2><div id="exam-subtitle-login" class="muted"></div></div><button class="btn ghost" id="back-list">العودة للامتحانات</button></div>
+      <div id="exam-meta" class="notice" style="margin-top:15px"></div>
+      <form id="login-form"><div class="field"><label for="student-name">اسم الطالب بالكامل</label><input id="student-name" required minlength="3" maxlength="180" autocomplete="name" placeholder="اكتب اسمك كما هو في كشف المدرسة"></div><div class="field"><label for="student-phone">رقم الهاتف</label><input id="student-phone" required minlength="7" maxlength="40" autocomplete="tel" placeholder="رقم الهاتف المستخدم في التسجيل"></div><div id="login-error" class="notice error hidden"></div><button class="btn gold" type="submit">ابدأ الامتحان</button></form>
+    </section>
+    <section id="exam-stage" class="hidden">
+      <div class="stickybar"><div class="wrap row"><div><strong id="active-title">الامتحان</strong><div class="muted"><span id="answered-count">0</span> / <span id="total-count">0</span> تمت الإجابة</div></div><div class="row" style="flex:1;min-width:170px;max-width:360px"><div class="progress-shell"><div class="progress" id="progress"></div></div><strong id="timer" style="font-variant-numeric:tabular-nums">--:--</strong></div><div class="pill" id="warning-badge">تنبيهات: 0 / 3</div></div></div>
+      <div class="hero"><div class="eyebrow" id="active-course"></div><h1 id="active-subtitle"></h1><p>أجب عن جميع الأسئلة، ثم راجع إجاباتك قبل التسليم.</p></div>
+      <div id="questions-area"></div>
+      <div class="card"><div class="row"><div><strong>هل انتهيت من الإجابة؟</strong><div class="muted">لن تتمكن من تعديل الإجابات بعد التسليم.</div></div><button class="btn gold" id="submit-exam">تسليم الامتحان</button></div></div>
+    </section>
+    <section id="receipt" class="card hidden"><span class="pill">تم استلام الإجابة</span><h2>شكرًا لك، تم تسليم الامتحان.</h2><p id="receipt-message" class="muted"></p><div id="receipt-info" class="notice"></div><button id="download-backup" class="btn ghost" style="margin-top:14px">تنزيل نسخة احتياطية من إجاباتي</button></section>
+  </main>
+  <footer class="footer">© The Marshall • Dr. Ahmed Esmael</footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SELECT_FIELDS = 'id,slug,title,subtitle,course,teacher_label,open_at,close_at,duration_minutes,max_warnings,sections,status';
+  let db = window.marshallSupabase || null;
+  let exams = [], currentExam = null, student = null, warningCount = 0, active = false, submitting = false, deadline = null, timerHandle = null, lastPayload = null;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const showStatus = (msg, kind='') => { $('status').textContent=msg; $('status').className='notice '+kind; $('status').classList.remove('hidden'); };
+  const hideStatus = () => $('status').classList.add('hidden');
+  const fmtDate = v => v ? new Date(v).toLocaleString('ar-EG') : 'غير محدد';
+  const dateGate = exam => { const now=Date.now(), open=exam.open_at?new Date(exam.open_at).getTime():0, close=exam.close_at?new Date(exam.close_at).getTime():Infinity; if(open && now<open) return `الامتحان سيفتح في ${fmtDate(exam.open_at)}.`; if(close && now>close) return 'انتهى موعد هذا الامتحان.'; return ''; };
+  async function loadExams(){
+    if(!db){showStatus('الموقع يحتاج إعداد قاعدة بيانات Supabase قبل استقبال الامتحانات. راجع README.md.','error');return;}
+    hideStatus(); $('exams').innerHTML='<p class="muted">جارٍ تحميل الامتحانات...</p>';
+    const {data,error}=await db.from('exams').select(SELECT_FIELDS).eq('status','published').order('created_at',{ascending:false});
+    if(error){showStatus('تعذر تحميل الامتحانات: '+error.message,'error');$('exams').innerHTML='';return;}
+    exams=data||[];
+    const requested=new URLSearchParams(location.search).get('exam');
+    if(requested){const found=exams.find(x=>x.slug===requested || x.id===requested);if(found){openExam(found);return;}showStatus('الامتحان غير متاح حاليًا أو لم يتم نشره.','error');}
+    $('exam-list').classList.remove('hidden'); $('student-login').classList.add('hidden'); $('exam-stage').classList.add('hidden');
+    $('exams').innerHTML=exams.length?exams.map(e=>`<article class="exam-card"><span class="pill">${e.duration_minutes?esc(e.duration_minutes)+' دقيقة':'بدون وقت محدد'}</span><h3>${esc(e.title)}</h3><div class="muted">${esc(e.course||'')} ${e.subtitle?'• '+esc(e.subtitle):''}</div><div class="muted">${e.sections?.length||0} أقسام • يبدأ: ${fmtDate(e.open_at)}</div><div class="row" style="margin-top:auto"><button class="btn gold" data-open="${esc(e.id)}">فتح الامتحان</button></div></article>`).join(''):'<div class="notice">لا توجد امتحانات منشورة حاليًا.</div>';
+    $('exams').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openExam(exams.find(e=>e.id===b.dataset.open))));
+  }
+  function openExam(exam){ currentExam=exam; $('exam-list').classList.add('hidden');$('student-login').classList.remove('hidden');$('exam-stage').classList.add('hidden');$('receipt').classList.add('hidden'); $('exam-title-login').textContent=exam.title;$('exam-subtitle-login').textContent=exam.subtitle||''; $('exam-meta').textContent=`${exam.course||''} • ${exam.sections?.length||0} أقسام • المدة: ${exam.duration_minutes||'غير محددة'} دقيقة • أقصى تنبيهات: ${exam.max_warnings||3}`; const gate=dateGate(exam);$('login-error').textContent=gate;$('login-error').classList.toggle('hidden',!gate);$('login-form').querySelector('button').disabled=!!gate; }
+  function questionHTML(q){
+    const p=esc(q.prompt).replace(/\n/g,'<br>'); let control='';
+    if(q.type==='mcq'||q.type==='true_false'){
+      const opts=q.type==='true_false'?[{value:'true',text:'True / صح'},{value:'false',text:'False / خطأ'}]:(q.options||[]);
+      control=`<div>${opts.map(o=>`<label class="option"><input type="radio" name="${esc(q.id)}" value="${esc(o.value)}" data-qid="${esc(q.id)}"> <span>${esc(o.text)}</span></label>`).join('')}</div>`;
+      if(q.type==='true_false'&&q.requiresJustification) control+=`<div class="field"><label>Justification / التبرير</label><textarea class="answer-input" rows="3" data-qid="${esc(q.id)}" data-extra="justification" placeholder="برر إجابتك هنا"></textarea></div>`;
+    }else if(q.type==='essay') control=`<textarea class="answer-input" rows="7" data-qid="${esc(q.id)}" placeholder="${esc(q.placeholder||'اكتب إجابتك هنا...')}"></textarea>`;
+    else control=`<input class="answer-input" type="text" data-qid="${esc(q.id)}" placeholder="${esc(q.placeholder||'اكتب الإجابة هنا...')}">`;
+    return `<article class="question"><p>${p}</p>${control}${q.minWords||q.maxWords?`<div class="muted">الحد المقترح: ${q.minWords||0}–${q.maxWords||'—'} كلمة</div>`:''}</article>`;
+  }
+  function renderExam(){
+    $('active-title').textContent=currentExam.title;$('active-course').textContent=currentExam.course||'';$('active-subtitle').textContent=currentExam.subtitle||currentExam.title;
+    let total=0;
+    $('questions-area').innerHTML=(currentExam.sections||[]).map((s,i)=>{total+=(s.questions||[]).length;return `<section class="card section"><div class="section-head"><h2>${i+1}. ${esc(s.title||'Section '+(i+1))}</h2><p>${esc(s.instructions||'')}</p></div>${s.passage?`<div class="passage">${esc(s.passage)}</div>`:''}${(s.questions||[]).map(questionHTML).join('')}</section>`;}).join('');
+    $('total-count').textContent=total;$('answered-count').textContent='0';$('progress').style.width='0%';$('warning-badge').textContent=`تنبيهات: ${warningCount} / ${currentExam.max_warnings||3}`;
+    $('questions-area').addEventListener('input',updateProgress);$('questions-area').addEventListener('change',updateProgress);
+  }
+  function collectAnswers(){
+    const out={}; for(const s of currentExam.sections||[])for(const q of s.questions||[]){
+      if(q.type==='mcq'||q.type==='true_false'){
+        const picked=[...document.querySelectorAll('input[type="radio"][data-qid]')].find(x=>x.dataset.qid===q.id&&x.checked);
+        const extra=[...document.querySelectorAll('textarea[data-extra="justification"]')].find(x=>x.dataset.qid===q.id);
+        out[q.id]=q.type==='true_false'?{value:picked?picked.value:'',justification:extra?extra.value.trim():''}:(picked?picked.value:'');
+      }else{const el=[...document.querySelectorAll('[data-qid]')].find(x=>x.dataset.qid===q.id&&!x.dataset.extra);out[q.id]=el?el.value.trim():'';}
+    }return out;
+  }
+  function answeredCount(){const a=collectAnswers();let count=0;for(const s of currentExam.sections||[])for(const q of s.questions||[]){const v=a[q.id];if(typeof v==='string'?v.trim().length>0:!!(v&&((v.value||'').trim()||(v.justification||'').trim())))count++;}return count;}
+  function updateProgress(){if(!active)return;const total=Number($('total-count').textContent)||0,done=answeredCount();$('answered-count').textContent=done;$('progress').style.width=(total?done/total*100:0)+'%';}
+  function startTimer(){clearInterval(timerHandle);if(!currentExam.duration_minutes)return;deadline=Date.now()+Number(currentExam.duration_minutes)*60000;const tick=()=>{const left=Math.max(0,deadline-Date.now()),m=Math.floor(left/60000),s=Math.floor((left%60000)/1000);$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left===0){clearInterval(timerHandle);submitExam(true);}};tick();timerHandle=setInterval(tick,1000);}
+  function registerWarning(){if(!active||submitting)return;warningCount++;$('warning-badge').textContent=`تنبيهات: ${warningCount} / ${currentExam.max_warnings||3}`;showStatus(`تنبيه أمان ${warningCount} من ${currentExam.max_warnings||3}: تجنب مغادرة صفحة الامتحان.`, 'error');if(warningCount>=(currentExam.max_warnings||3)){submitExam(true);}}
+  async function submitExam(auto=false){
+    if(!active||submitting)return;if(!auto&&!confirm('هل أنت متأكد من تسليم الامتحان؟ لن يمكنك تعديل إجاباتك بعد التسليم.'))return;
+    submitting=true; $('submit-exam').disabled=true;clearInterval(timerHandle);
+    const answers=collectAnswers();const payload={exam_id:currentExam.id,student_name:student.name,student_phone:student.phone.replace(/[^0-9+]/g,''),security_warnings:warningCount,auto_submitted:auto,answers,answers_summary:Object.entries(answers).map(([k,v])=>`${k}: ${typeof v==='object'?JSON.stringify(v):v}`).join('\n')};
+    lastPayload={...payload,exam_title:currentExam.title,submitted_at:new Date().toISOString()};
+    const {error}=await db.from('exam_submissions').insert(payload);
+    active=false;submitting=false;document.removeEventListener('visibilitychange',onVisibility);
+    $('exam-stage').classList.add('hidden');$('receipt').classList.remove('hidden');
+    if(error){$('receipt-message').textContent='تعذر حفظ الإجابات على الخادم. نزّل النسخة الاحتياطية وأرسلها للمدرّس.';$('receipt-info').textContent='رسالة النظام: '+error.message;$('receipt-info').className='notice error';}
+    else{$('receipt-message').textContent='سيقوم المدرّس بمراجعة الإجابات وإعلان النتيجة لاحقًا.';$('receipt-info').textContent=`الطالب: ${student.name} • رقم الهاتف: ${student.phone} • التنبيهات: ${warningCount} • ${auto?'تم التسليم تلقائيًا':'تم التسليم بواسطة الطالب'}`;$('receipt-info').className='notice success';}
+  }
+  function onVisibility(){if(document.visibilityState==='hidden')registerWarning();}
+  $('login-form').addEventListener('submit',e=>{e.preventDefault();if(!currentExam)return;const gate=dateGate(currentExam);if(gate){$('login-error').textContent=gate;$('login-error').classList.remove('hidden');return;}student={name:$('student-name').value.trim(),phone:$('student-phone').value.trim()};if(student.name.length<3||student.phone.replace(/\D/g,'').length<7){$('login-error').textContent='يرجى كتابة الاسم ورقم هاتف صحيح.';$('login-error').classList.remove('hidden');return;}warningCount=0;renderExam();$('student-login').classList.add('hidden');$('exam-stage').classList.remove('hidden');active=true;startTimer();document.addEventListener('visibilitychange',onVisibility);window.scrollTo(0,0);});
+  $('submit-exam').addEventListener('click',()=>submitExam(false));$('refresh-list').addEventListener('click',loadExams);$('back-list').addEventListener('click',()=>{history.replaceState({},'',location.pathname);loadExams();});
+  $('download-backup').addEventListener('click',()=>{if(!lastPayload)return;const blob=new Blob([JSON.stringify(lastPayload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='marshall-exam-submission.json';a.click();URL.revokeObjectURL(url);});
+  loadExams();
+})();
+</script>
+</body></html>

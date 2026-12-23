@@ -1,0 +1,814 @@
+{
+  "title": "The Marshall — Unit 2: Leisure Time Honors Exam (v2)",
+  "slug": "marshall-unit-2-honors-v2",
+  "subtitle": "Honors Exam • Higher-Order Thinking & Analytical Assessment",
+  "course": "English Language — 2nd Secondary (Egyptian Baccalaureate)",
+  "teacher_label": "The Marshall • Dr. Ahmed Esmael",
+  "duration_minutes": 90,
+  "max_warnings": 3,
+  "open_at": "2025-01-01T00:00:00",
+  "close_at": "2029-12-31T23:59:59",
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Choose the correct answer from a, b, c, or d:",
+      "instructions": "Items 1–15 • Nuance, Vocabulary & Analytical Thinking",
+      "passage": "",
+      "questions": [
+        {
+          "id": "s1-1",
+          "type": "mcq",
+          "prompt": "Although the wellness tracker marketed itself as a harmless reminder, its streak alerts woke Rami at midnight, turning a healthy routine into something compulsive. In this context, what is the closest nuance of compulsive?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Requiring certified supervision before any measurable gain appears"
+            },
+            {
+              "value": "b",
+              "text": "Driving repetitive behavior despite a person's conscious wish to stop"
+            },
+            {
+              "value": "c",
+              "text": "Confined strictly to organized competitive tournaments"
+            },
+            {
+              "value": "d",
+              "text": "Producing temporary calm without any habit-forming loop"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-2",
+          "type": "mcq",
+          "prompt": "A columnist dismisses three longitudinal studies on adolescent sleep deprivation by claiming that \"everyone I know scrolls until 2 a.m. and feels fine.\" Which flaw best characterizes that reasoning?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Mindful moderation"
+            },
+            {
+              "value": "b",
+              "text": "Empirical replication"
+            },
+            {
+              "value": "c",
+              "text": "Confirmation bias supported by anecdotal evidence"
+            },
+            {
+              "value": "d",
+              "text": "Emotional regulation"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-3",
+          "type": "mcq",
+          "prompt": "During a panel, Salma insisted that \"digital avatars can fully replicate the empathy forged inside a shared rehearsal room.\" Which scenario most sharply tests—and undermines—her claim?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Two musicians record isolated tracks at home and merge them digitally without negotiating tempo, breath, or eye contact."
+            },
+            {
+              "value": "b",
+              "text": "A student downloads sheet music online to drill scales before attending class."
+            },
+            {
+              "value": "c",
+              "text": "A coach shares tactical clips so players can review formations prior to training."
+            },
+            {
+              "value": "d",
+              "text": "A photographer adjusts light balance on a raw file before printing a portrait."
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-4",
+          "type": "mcq",
+          "prompt": "\"Far from being withdrawn, the ceramics collective hosts open critiques twice a week to mentor newcomers.\" Which word is closest in antonymy to withdrawn?",
+          "options": [
+            {
+              "value": "a",
+              "text": "isolated"
+            },
+            {
+              "value": "b",
+              "text": "disengaged"
+            },
+            {
+              "value": "c",
+              "text": "gregarious"
+            },
+            {
+              "value": "d",
+              "text": "reticent"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-5",
+          "type": "mcq",
+          "prompt": "After a grueling dawn ascent, Youssef felt a shimmer of confidence cut through weeks of self-doubt. Which sentence uses a figurative extension most faithful to shimmer?",
+          "options": [
+            {
+              "value": "a",
+              "text": "A downpour washed away the chalk boundary lines across the court."
+            },
+            {
+              "value": "b",
+              "text": "A faint, wavering flicker of hope returned after the team reconsidered its strategy."
+            },
+            {
+              "value": "c",
+              "text": "A rigid bell schedule forced students into back-to-back timed drills."
+            },
+            {
+              "value": "d",
+              "text": "A loudspeaker cut out abruptly halfway through the school concert."
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-6",
+          "type": "mcq",
+          "prompt": "Had the municipality lit and expanded public courts earlier, fewer adolescents ______ into sedentary routines during exam seasons.",
+          "options": [
+            {
+              "value": "a",
+              "text": "would withdraw"
+            },
+            {
+              "value": "b",
+              "text": "might have withdrawn"
+            },
+            {
+              "value": "c",
+              "text": "are withdrawing"
+            },
+            {
+              "value": "d",
+              "text": "had withdrawn"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-7",
+          "type": "mcq",
+          "prompt": "The curator objected to ______ the mural's cracked layer with synthetic resin before conservationists had tested its pigments.",
+          "options": [
+            {
+              "value": "a",
+              "text": "seal"
+            },
+            {
+              "value": "b",
+              "text": "having sealed"
+            },
+            {
+              "value": "c",
+              "text": "sealing"
+            },
+            {
+              "value": "d",
+              "text": "to be sealed"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-8",
+          "type": "mcq",
+          "prompt": "When a gamer forgets meals and deadlines inside an open-world simulation—yet reports hollow exhaustion afterward—psychologists separate this state from genuine flow primarily because it lacks:",
+          "options": [
+            {
+              "value": "a",
+              "text": "high-speed hand-eye coordination"
+            },
+            {
+              "value": "b",
+              "text": "intrinsic meaning and psychological restoration"
+            },
+            {
+              "value": "c",
+              "text": "measurable screen saturation"
+            },
+            {
+              "value": "d",
+              "text": "progressive competitive ranking"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-9",
+          "type": "mcq",
+          "prompt": "Which intervention most directly removes a structural barrier to lifelong physical activity instead of shifting blame onto personal willpower?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Hanging motivational slogans above classroom doors"
+            },
+            {
+              "value": "b",
+              "text": "Subsidizing safe neighborhood lighting, crosswalks, and transit to public parks"
+            },
+            {
+              "value": "c",
+              "text": "Deducting grades from students who miss daily step quotas"
+            },
+            {
+              "value": "d",
+              "text": "Replacing elective art workshops with extra timed quizzes"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-10",
+          "type": "mcq",
+          "prompt": "\"A fulfilling weekend leaves you quieter inside; a distracting one merely postpones the noise.\" Which pair best preserves the semantic contrast?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Rewarding — numbing"
+            },
+            {
+              "value": "b",
+              "text": "Fragile — deliberate"
+            },
+            {
+              "value": "c",
+              "text": "Compulsory — authentic"
+            },
+            {
+              "value": "d",
+              "text": "Sedentary — strenuous"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-11",
+          "type": "mcq",
+          "prompt": "Sense of achievement differs from external validation principally because the former:",
+          "options": [
+            {
+              "value": "a",
+              "text": "relies on public metrics such as followers, likes, or trophies"
+            },
+            {
+              "value": "b",
+              "text": "arises from navigating genuine friction toward an internal standard"
+            },
+            {
+              "value": "c",
+              "text": "eliminates physical fatigue during endurance challenges"
+            },
+            {
+              "value": "d",
+              "text": "requires avoiding activities that carry a risk of failure"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-12",
+          "type": "mcq",
+          "prompt": "Which sentence functions as a rhetorical question aimed at exposing a contradiction in passive leisure?",
+          "options": [
+            {
+              "value": "a",
+              "text": "\"How many hours did the ministry survey record last autumn?\""
+            },
+            {
+              "value": "b",
+              "text": "\"Can we honestly call an evening 'rest' if we wake up more depleted than when we sat down?\""
+            },
+            {
+              "value": "c",
+              "text": "\"Where is the nearest municipal pottery studio registered?\""
+            },
+            {
+              "value": "d",
+              "text": "\"Did the orchestra hold three full rehearsals before opening night?\""
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-13",
+          "type": "mcq",
+          "prompt": "In an analytical opinion paragraph on screen boundaries, which expression serves as a hedging device rather than an absolute claim?",
+          "options": [
+            {
+              "value": "a",
+              "text": "\"Under every conceivable circumstance\""
+            },
+            {
+              "value": "b",
+              "text": "\"Demonstrates beyond any shadow of doubt\""
+            },
+            {
+              "value": "c",
+              "text": "\"Tends to correlate with\""
+            },
+            {
+              "value": "d",
+              "text": "\"Leaves zero room for exception\""
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-14",
+          "type": "mcq",
+          "prompt": "Which adverb operates as an intensifier that heightens degree without flipping a sentence's polarity toward negation?",
+          "options": [
+            {
+              "value": "a",
+              "text": "barely"
+            },
+            {
+              "value": "b",
+              "text": "remarkably"
+            },
+            {
+              "value": "c",
+              "text": "seldom"
+            },
+            {
+              "value": "d",
+              "text": "scarcely"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s1-15",
+          "type": "mcq",
+          "prompt": "Why is the final sentence of a reflective diary entry usually more resonant when it reframes an unresolved tension rather than recapping events?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Because dates and salutations are conventionally placed after the closing line"
+            },
+            {
+              "value": "b",
+              "text": "Because a concise synthesis of changed perspective lingers beyond plot detail"
+            },
+            {
+              "value": "c",
+              "text": "Because diaries prohibit expressing emotional reactions in the opening"
+            },
+            {
+              "value": "d",
+              "text": "Because objective statistics should replace first-person voice in conclusions"
+            }
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Sentence Accuracy & Grammar",
+      "instructions": "Items 1–4 • Choose the only grammatically correct sentence.",
+      "passage": "",
+      "questions": [
+        {
+          "id": "s2-1",
+          "type": "mcq",
+          "prompt": "Only one sentence in each group is grammatically correct. Choose the correct answer:\n\nStudents whom regularly rehearse in ensembles tend to sustain sharper concentration.\nStudents who, having abandoned screens for a month, they regained deeper sleep.\nStudents whose leisure balances exertion with solitude frequently regulate stress more effectively.\nStudents which participate in neighborhood sports build stronger emotional resilience.",
+          "options": [
+            {
+              "value": "a",
+              "text": "a"
+            },
+            {
+              "value": "b",
+              "text": "b"
+            },
+            {
+              "value": "c",
+              "text": "c"
+            },
+            {
+              "value": "d",
+              "text": "d"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s2-2",
+          "type": "mcq",
+          "prompt": "Only one sentence in each group is grammatically correct. Choose the correct answer:\n\nNot only did the workshop normalize rough drafts, it also discouraged perfectionism.\nSeldom has a brisk walk restored my mental focus as swiftly as that dawn ride did.\nHardly the cyclists had cleared the ridge when the wind turned bitterly cold.\nWere the club to waive entry fees, youth participation would has surged overnight.",
+          "options": [
+            {
+              "value": "a",
+              "text": "a"
+            },
+            {
+              "value": "b",
+              "text": "b"
+            },
+            {
+              "value": "c",
+              "text": "c"
+            },
+            {
+              "value": "d",
+              "text": "d"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s2-3",
+          "type": "mcq",
+          "prompt": "Only one sentence in each group is grammatically correct. Choose the correct answer:\n\nThe captain recalled to warn newcomers about pacing before the uphill stretch.\nThe captain regretted not having paced the squad evenly during the opening kilometer.\nThe captain stopped to complain about fatigue means he abandoned cycling permanently.\nThe captain avoided to schedule late rehearsals throughout examination week.",
+          "options": [
+            {
+              "value": "a",
+              "text": "a"
+            },
+            {
+              "value": "b",
+              "text": "b"
+            },
+            {
+              "value": "c",
+              "text": "c"
+            },
+            {
+              "value": "d",
+              "text": "d"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s2-4",
+          "type": "mcq",
+          "prompt": "Only one sentence in each group is grammatically correct. Choose the correct answer:\n\nBy the time the documentary aired, researchers had already refuted its central thesis.\nBy the time the documentary aired, researchers have already refuted its central thesis.\nBy the time the documentary aired, researchers were already refute its central thesis.\nBy the time the documentary aired, researchers had already refuting its central thesis.",
+          "options": [
+            {
+              "value": "a",
+              "text": "a"
+            },
+            {
+              "value": "b",
+              "text": "b"
+            },
+            {
+              "value": "c",
+              "text": "c"
+            },
+            {
+              "value": "d",
+              "text": "d"
+            }
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Read the text, then answer the questions:",
+      "instructions": "Reading Comprehension • Posture, Agency & Leisure",
+      "passage": "For nearly a decade, public debates about youth leisure swung like a pendulum between two caricatures: the \"screen zombie\" numbed by endless feeds, and the \"renaissance teen\" devoting every spare hour to oil painting, marathon training, or chamber music. Recent behavioral studies suggest both portraits miss how adolescents actually negotiate fatigue.\n\nIn a multi-site study of secondary students, researchers separated time spent from cognitive posture. A teenager spending ninety minutes passively scrolling through outrage clips showed steeper drops in mood than a peer spending the same duration editing a short documentary with friends—even though both sat in front of glowing glass. Conversely, mandatory \"enrichment\" timetables backfired when students experienced them as another graded ledger. One participant, Tariq, quit his school athletics squad after months of harsh post-match critiques, only to return to regular movement through night cycling with two neighbors where lap times were never recorded.\n\nThe findings also complicate the assumption that discomfort automatically produces growth. Pushing past exhaustion can forge grit, yet repeated exposure to unsafe routes, sleep deprivation, or punitive coaching breeds cynicism rather than competence. Sustainable leisure, the authors conclude, depends on agency: the freedom to adjust pace, risk honest mistakes without humiliation, and move fluidly between solitude and shared effort.",
+      "questions": [
+        {
+          "id": "s3a-1",
+          "type": "mcq",
+          "prompt": "The \"pendulum\" metaphor in paragraph 1 primarily critiques:",
+          "options": [
+            {
+              "value": "a",
+              "text": "empirical studies that measure screen brightness"
+            },
+            {
+              "value": "b",
+              "text": "polarized stereotypes that flatten nuanced adolescent habits"
+            },
+            {
+              "value": "c",
+              "text": "schools that schedule physical education before noon"
+            },
+            {
+              "value": "d",
+              "text": "creators who merge analog painting with digital editing"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s3a-2",
+          "type": "mcq",
+          "prompt": "What does the contrast involving Tariq imply about competence and enjoyment?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Eliminating all feedback automatically guarantees elite performance."
+            },
+            {
+              "value": "b",
+              "text": "Punitive evaluation can extinguish motivation even when facilities and access exist."
+            },
+            {
+              "value": "c",
+              "text": "Solitary exercise is universally superior to team-based routines."
+            },
+            {
+              "value": "d",
+              "text": "Teenagers reject physical challenge unless publicly rewarded."
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s3a-3",
+          "type": "mcq",
+          "prompt": "In paragraph 3, agency most nearly refers to:",
+          "options": [
+            {
+              "value": "a",
+              "text": "institutional power to enforce participation quotas"
+            },
+            {
+              "value": "b",
+              "text": "an individual's capacity to make self-directed choices and adapt"
+            },
+            {
+              "value": "c",
+              "text": "commercial sponsorship of regional youth leagues"
+            },
+            {
+              "value": "d",
+              "text": "total isolation from peer communities"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s3a-4",
+          "type": "mcq",
+          "prompt": "Which title best captures the analytical thesis of the passage?",
+          "options": [
+            {
+              "value": "a",
+              "text": "Why Screens Should Be Banned from Secondary Schools"
+            },
+            {
+              "value": "b",
+              "text": "Posture and Agency: Rethinking What Makes Leisure Restorative"
+            },
+            {
+              "value": "c",
+              "text": "The Collapse of Amateur Athletics in Urban Districts"
+            },
+            {
+              "value": "d",
+              "text": "A Historical Survey of Competitive Coaching Models"
+            }
+          ],
+          "points": 1
+        },
+        {
+          "id": "s3-b5",
+          "type": "short",
+          "prompt": "5. Identify the exact contrast in paragraph 2 proving that duration alone does not determine the psychological effect of screen use.",
+          "placeholder": "Write your evidence from paragraph 2 here...",
+          "points": 2
+        },
+        {
+          "id": "s3-c6",
+          "type": "essay",
+          "prompt": "6. To what extent does the passage qualify the claim that \"no pain, no gain\" governs leisure? Support your evaluation with two textual cues.",
+          "placeholder": "Write your analytical response here...",
+          "points": 4
+        },
+        {
+          "id": "s3-c7",
+          "type": "essay",
+          "prompt": "7. Explain how juxtaposing 'mandatory enrichment timetables' with Tariq's night cycling refines typical advice about extracurricular balance.",
+          "placeholder": "Write your analytical response here...",
+          "points": 4
+        },
+        {
+          "id": "s3-c8",
+          "type": "essay",
+          "prompt": "8. Infer one misguided policy a school administrator might adopt after misreading this study—and explain why it would likely backfire.",
+          "placeholder": "Write your inference and explanation here...",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Read the community notice, then answer the questions:",
+      "instructions": "Community Notice Analysis • “Quiet & Craft Sundays”",
+      "passage": "Community Notice — Quiet & Craft Sundays\n\nStarting next month, our district library is piloting \"Quiet & Craft Sundays.\" Between 10 a.m. and 1 p.m., the reading room stays silent for deep study, while the courtyard hosts drop-in sketching, board games, and beginner stretching with no sign-up fees. Headphones are welcome in the courtyard only at low volume so neighbors can still converse; Wi-Fi routers in the courtyard will switch off for two hours each Sunday.",
+      "questions": [
+        {
+          "id": "s4-q1",
+          "type": "essay",
+          "prompt": "1. Identify two design choices intended to widen participation, and critically evaluate a potential trade-off created by one of them.",
+          "placeholder": "Write your response here...",
+          "points": 4
+        },
+        {
+          "id": "s4-q2",
+          "type": "essay",
+          "prompt": "2. A parent asks whether a student who depends on a cloud-based screen-reader app for coursework can work in the courtyard during the pilot. Draft a responsible, inclusive response grounded strictly in the notice.",
+          "placeholder": "Draft your response to the parent here...",
+          "points": 4
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Read the information, then decide whether the statement is True (T) or False (F). Justify your answer:",
+      "instructions": "Items 1–3 • Critical Evaluation & Justification",
+      "passage": "",
+      "questions": [
+        {
+          "id": "s5-1",
+          "type": "true_false",
+          "prompt": "A youth club replaces all open-court hours with elimination tournaments, insisting that pressure builds character; within one term, beginner attendance drops by sixty percent.\n\nStatement: High-stakes competition reliably sustains long-term participation across every skill tier.\nChoose True or False, then justify your answer in the explanation field below.",
+          "points": 2,
+          "requiresJustification": true
+        },
+        {
+          "id": "s5-2",
+          "type": "true_false",
+          "prompt": "Two peers attend the same ceramics workshop: Mariam treats warped bowls as feedback for adjusting clay moisture, while Omar smashes his piece and refuses to return.\n\nStatement: Identical creative environments guarantee identical emotional resilience.\nChoose True or False, then justify your answer in the explanation field below.",
+          "points": 2,
+          "requiresJustification": true
+        },
+        {
+          "id": "s5-3",
+          "type": "true_false",
+          "prompt": "A municipality paves a riverside bike lane yet omits lighting, crosswalks, and secure racks, leaving families reluctant to ride after dusk.\n\nStatement: Physical infrastructure alone eliminates every barrier to active leisure.\nChoose True or False, then justify your answer in the explanation field below.",
+          "points": 2,
+          "requiresJustification": true
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Complete the sentences using the correct form of the word in brackets:",
+      "instructions": "Items 1–4 • Word Forms & Derivations",
+      "passage": "",
+      "questions": [
+        {
+          "id": "s6-1",
+          "type": "short",
+          "prompt": "1. Sustained ______ (flexible) in planning matters far more than rigid schedules when storms disrupt an outdoor expedition.",
+          "placeholder": "word form",
+          "points": 1
+        },
+        {
+          "id": "s6-2",
+          "type": "short",
+          "prompt": "2. The review board questioned the ______ (authentic) of the viral claim that zero-screen weeks erase all exam anxiety.",
+          "placeholder": "word form",
+          "points": 1
+        },
+        {
+          "id": "s6-3",
+          "type": "short",
+          "prompt": "3. After months of ______ (gradual) rebuilding her endurance, Dina finished the coastal run without stopping.",
+          "placeholder": "word form",
+          "points": 1
+        },
+        {
+          "id": "s6-4",
+          "type": "short",
+          "prompt": "4. Critics cautioned against ______ (overestimate) how swiftly a single workshop can reverse years of disengagement.",
+          "placeholder": "word form",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Complete the following text with the appropriate structure:",
+      "instructions": "Items 1–5 • Cloze Grammar (Verb Patterns & Tenses)",
+      "passage": "Last semester, our student union tried (1) ______ (rebalance) campus life after surveys reported peak burnout. Initially, organizers considered (2) ______ (ban) phones inside the common room, yet they soon realized they needed (3) ______ (consult) students before imposing restrictions. By the time the revised timetable took effect, several clubs (4) ______ (already / redesign) their sessions around collaboration rather than rankings. Even learners who had resisted group work admitted (5) ______ (feel) less isolated once expectations became transparent.",
+      "questions": [
+        {
+          "id": "s7-1",
+          "type": "short",
+          "prompt": "Complete gap (1) using the correct grammatical form. Base word: rebalance.",
+          "placeholder": "Write the correct form",
+          "points": 1
+        },
+        {
+          "id": "s7-2",
+          "type": "short",
+          "prompt": "Complete gap (2) using the correct grammatical form. Base word: ban.",
+          "placeholder": "Write the correct form",
+          "points": 1
+        },
+        {
+          "id": "s7-3",
+          "type": "short",
+          "prompt": "Complete gap (3) using the correct grammatical form. Base word: consult.",
+          "placeholder": "Write the correct form",
+          "points": 1
+        },
+        {
+          "id": "s7-4",
+          "type": "short",
+          "prompt": "Complete gap (4) using the correct grammatical form. Base word: already / redesign.",
+          "placeholder": "Write the correct form",
+          "points": 1
+        },
+        {
+          "id": "s7-5",
+          "type": "short",
+          "prompt": "Complete gap (5) using the correct grammatical form. Base word: feel.",
+          "placeholder": "Write the correct form",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "Find the word or phrase in the text that could meaningfully replace the words below:",
+      "instructions": "Items 1–6 • Vocabulary Replacements",
+      "passage": "During the coastal residency, students entered an unhurried setting where rough drafts were welcomed rather than mocked. Several newcomers initially chose detachment from group critiques, fearing ridicule. Over three weeks, mental agility grew as painters reimagined failed canvases instead of abandoning them. A brief dress run before the public exhibition calmed everyone's nerves, and gradual shifts in routine turned strangers into a cohesive team.",
+      "questions": [
+        {
+          "id": "s8-1",
+          "type": "short",
+          "prompt": "1. arena →",
+          "placeholder": "Word / phrase from text",
+          "points": 1
+        },
+        {
+          "id": "s8-2",
+          "type": "short",
+          "prompt": "2. withdrawal →",
+          "placeholder": "Word / phrase from text",
+          "points": 1
+        },
+        {
+          "id": "s8-3",
+          "type": "short",
+          "prompt": "3. cognitive flexibility →",
+          "placeholder": "Word / phrase from text",
+          "points": 1
+        },
+        {
+          "id": "s8-4",
+          "type": "short",
+          "prompt": "4. rehearsal →",
+          "placeholder": "Word / phrase from text",
+          "points": 1
+        },
+        {
+          "id": "s8-5",
+          "type": "short",
+          "prompt": "5. incremental →",
+          "placeholder": "Word / phrase from text",
+          "points": 1
+        },
+        {
+          "id": "s8-6",
+          "type": "short",
+          "prompt": "6. genuine openness →",
+          "placeholder": "Word / phrase from text",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "title": "Write an essay of about 150–180 words on the following topic:",
+      "instructions": "Extended Writing • Reviewed personally by the teacher",
+      "passage": "“Should schools evaluate leisure programs by measurable achievement—trophies, portfolios, and grades—or by their capacity to restore attention and belonging?”",
+      "questions": [
+        {
+          "id": "s9-essay",
+          "type": "essay",
+          "prompt": "Write an essay of about 150–180 words on the topic above.",
+          "placeholder": "Write your essay here (target: 150–180 words)...",
+          "minWords": 150,
+          "maxWords": 180,
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

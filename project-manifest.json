@@ -1,0 +1,12 @@
+{
+  "project": "The Marshall — Multi-Exam Platform",
+  "version": "2.0.0",
+  "student_page": "index.html",
+  "teacher_dashboard": "teacher.html",
+  "database_setup": "supabase-schema.sql",
+  "starter_exam_template": "data/unit-2-template.json",
+  "hosting": "GitHub Pages via GitHub Actions",
+  "backend": "Supabase",
+  "exam_authoring": "Teacher dashboard",
+  "supports_multiple_exams": true
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#111827"/>
+  <title>The Marshall | لوحة المدرّس</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+  <style>
+    :root{--ink:#111827;--muted:#64748b;--gold:#f3b43f;--line:#e2e8f0;--bg:#f3f5f7;--white:#fff;--green:#047857;--red:#b91c1c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{width:min(1180px,calc(100% - 30px));margin:0 auto}.top{background:#111827;color:#fff;padding:17px 0;border-bottom:4px solid var(--gold)}.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}.brand small{display:block;color:#cbd5e1;font-size:12px}.brand strong{font-size:19px}.top-actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:800;background:var(--ink);color:white}.btn.gold{background:var(--gold);color:#111827}.btn.light{background:#eef2f7;color:#111827}.btn.red{background:#fee2e2;color:#991b1b}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}.hero{margin:24px 0;background:linear-gradient(125deg,#111827,#293548);color:white;padding:23px 26px;border-radius:18px}.hero h1{margin:0;font-size:27px}.hero p{margin:3px 0 0;color:#cbd5e1}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #0f172a08;margin-bottom:16px}.card h2,.card h3{margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.notice{padding:12px 14px;border-radius:11px;background:#eff6ff;color:#1e40af;font-size:13px;margin:12px 0}.error{background:#fef2f2;color:#991b1b}.success{background:#ecfdf5;color:#065f46}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;font-weight:850;color:#334155}.field input,.field textarea,.field select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px;background:#fff;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#d39a2f;box-shadow:0 0 0 3px #f3b43f25}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}.exam-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.exam-item strong{display:block}.tag{display:inline-block;background:#fef3c7;color:#854d0e;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800}.tag.green{background:#dcfce7;color:#166534}.tag.gray{background:#e2e8f0;color:#334155}.exam-item .actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.tab{background:#e2e8f0;color:#334155;border:0;border-radius:9px;padding:8px 12px;font-weight:800}.tab.active{background:#111827;color:white}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.section-editor{border:1px solid #dbe2ea;border-radius:14px;margin:14px 0;overflow:hidden}.section-title{background:#f8fafc;padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.section-body{padding:13px}.question-editor{border:1px dashed #cbd5e1;border-radius:11px;padding:12px;margin:12px 0;background:#fcfcfd}.answer-key{background:#fffbeb;border-color:#f2d18b}.question-grid{display:grid;grid-template-columns:1fr 150px;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}.stat strong{font-size:25px;display:block}.sub-item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;background:white}.answer-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.answer-card p{white-space:pre-wrap;margin:5px 0}.answer-value{background:#f8fafc;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.question-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap row"><div class="brand"><div class="mark">M</div><div><strong>The Marshall</strong><small>Teacher Dashboard • إدارة الامتحانات</small></div></div><div class="top-actions"><span id="signed-in-as" class="muted" style="color:#cbd5e1"></span><button id="sign-out" class="btn light small hidden">تسجيل الخروج</button></div></div></header>
+<main class="wrap">
+  <section class="hero"><h1>لوحة المدرّس</h1><p>أنشئ امتحانات متعددة، عدّل الأسئلة، تابع التسليمات وصحّح إجابات الطلاب من مكان واحد.</p></section>
+  <div id="global-message" class="notice hidden"></div>
+  <section id="login-card" class="card" style="max-width:490px;margin:25px auto"><h2>تسجيل دخول المدرّس</h2><p class="muted">هذه اللوحة خاصة بالحسابات التي أُضيفت إلى قائمة المدرّسين في قاعدة البيانات.</p><form id="login-form"><div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn gold" type="submit">تسجيل الدخول</button></form><div id="login-message" class="notice error hidden"></div></section>
+  <section id="dashboard" class="hidden">
+    <div class="tabs"><button class="tab active" data-tab="exams-tab">إدارة الامتحانات</button><button class="tab" data-tab="submissions-tab">إجابات الطلاب</button></div>
+    <div id="exams-tab" class="layout">
+      <aside class="card"><div class="row"><div><h2>امتحاناتي</h2><div class="muted">كل امتحان مستقل بإجاباته.</div></div><button id="new-exam" class="btn gold small">+ جديد</button></div><button id="import-template" class="btn light" style="width:100%;margin-top:12px">استيراد نموذج Unit 2</button><div id="exam-list" class="list"></div></aside>
+      <section class="card" id="editor-card"><div class="row"><div><h2 id="editor-heading">محرّر الامتحان</h2><div class="muted">التعديلات تُحفظ في قاعدة البيانات، ولا تظهر للطلاب قبل النشر.</div></div><div class="row"><button id="export-exam" class="btn light small">تصدير JSON</button><button id="save-exam" class="btn gold">حفظ الامتحان</button></div></div>
+        <div id="editor-empty" class="notice">اختر امتحانًا من القائمة أو اضغط «جديد» لإنشاء امتحان.</div>
+        <div id="editor-form" class="hidden">
+          <div class="editor-grid">
+            <div class="field"><label>اسم الامتحان</label><input data-meta="title" required placeholder="اسم الامتحان"></div>
+            <div class="field"><label>الرابط المختصر (Slug)</label><input data-meta="slug" placeholder="unit-1-exam"></div>
+            <div class="field"><label>الوصف / العنوان الفرعي</label><input data-meta="subtitle"></div>
+            <div class="field"><label>المادة والصف</label><input data-meta="course"></div>
+            <div class="field"><label>اسم المدرّس / العلامة</label><input data-meta="teacher_label"></div>
+            <div class="field"><label>حالة الامتحان</label><select data-meta="status"><option value="draft">مسودة — غير ظاهر للطلاب</option><option value="published">منشور — متاح للطلاب</option><option value="closed">مغلق</option></select></div>
+            <div class="field"><label>موعد الفتح</label><input data-meta="open_at" type="datetime-local"></div>
+            <div class="field"><label>موعد الإغلاق</label><input data-meta="close_at" type="datetime-local"></div>
+            <div class="field"><label>مدة الامتحان بالدقائق (0 = بدون مؤقّت)</label><input data-meta="duration_minutes" type="number" min="0" max="600"></div>
+            <div class="field"><label>عدد تنبيهات مغادرة الصفحة قبل التسليم التلقائي</label><input data-meta="max_warnings" type="number" min="1" max="10"></div>
+          </div>
+          <div class="row" style="margin-top:20px"><div><h3 style="margin:0">الأقسام والأسئلة</h3><div class="muted">أضف نص القراءة أو التعليمات، ثم أضف الأسئلة وأنواعها.</div></div><button id="add-section" class="btn light">+ إضافة قسم</button></div>
+          <div id="sections-editor"></div>
+          <div class="row" style="margin-top:15px"><button id="add-section-bottom" class="btn light">+ إضافة قسم</button><button id="save-exam-bottom" class="btn gold">حفظ الامتحان</button></div>
+          <div id="editor-message" class="notice hidden"></div>
+        </div>
+      </section>
+    </div>
+    <section id="submissions-tab" class="card hidden"><div class="row"><div><h2>إجابات الطلاب</h2><div class="muted">اختر امتحانًا لمشاهدة محاولاته وتصحيحها.</div></div><select id="submission-exam-select" style="min-width:240px;border:1px solid #cbd5e1;border-radius:9px;padding:9px"><option value="">اختر الامتحان</option></select><button id="refresh-submissions" class="btn light small">تحديث</button><button id="export-submissions" class="btn light small">تصدير JSON</button></div>
+      <div class="stats"><div class="stat"><span class="muted">إجمالي التسليمات</span><strong id="sub-total">0</strong></div><div class="stat"><span class="muted">بانتظار التصحيح</span><strong id="sub-pending">0</strong></div><div class="stat"><span class="muted">تمت مراجعتها</span><strong id="sub-reviewed">0</strong></div></div>
+      <div class="field"><label>بحث بالاسم أو الهاتف</label><input id="submission-search" type="search" placeholder="اكتب اسم الطالب أو رقم الهاتف"></div>
+      <div id="submissions-list"></div><div id="submission-detail" class="hidden"></div>
+    </section>
+  </section>
+</main>
+<footer class="footer">© The Marshall • لوحة إدارة الامتحانات</footer>
+<script>
+(() => {
+  const $=id=>document.getElementById(id), db=window.marshallSupabase||null;
+  let user=null, examRows=[], draft=null, submissions=[], activeSubmission=null, seq=0, selectedExamId='';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeSlug=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'new-exam';
+  const message=(el,msg,kind='')=>{el.textContent=msg;el.className='notice '+kind;el.classList.remove('hidden');};
+  const hide=el=>el.classList.add('hidden');
+  const toLocal=v=>{if(!v)return '';const d=new Date(v);if(Number.isNaN(d.getTime()))return '';const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);return local.toISOString().slice(0,16);};
+  const isoOrNull=v=>v?new Date(v).toISOString():null;
+  function blankExam(){return {title:'امتحان جديد',slug:'new-exam-'+Date.now().toString(36),subtitle:'',course:'English Language',teacher_label:'The Marshall',status:'draft',open_at:'',close_at:'',duration_minutes:60,max_warnings:3,sections:[],answer_key:{}};}
+  function newId(){seq++;return 'q_'+Date.now().toString(36)+'_'+seq;}
+  function setAuthUI(on){$('login-card').classList.toggle('hidden',on);$('dashboard').classList.toggle('hidden',!on);$('sign-out').classList.toggle('hidden',!on);}
+  async function checkTeacher(){
+    const {data:{user:u}}=await db.auth.getUser();if(!u){setAuthUI(false);return false;}user=u;
+    const {data,error}=await db.from('exam_teachers').select('user_id').eq('user_id',u.id).maybeSingle();
+    if(error||!data){await db.auth.signOut();$('login-message').textContent='هذا الحساب غير مسجل كمدرّس. أضف User UID إلى جدول exam_teachers من Supabase.';$('login-message').classList.remove('hidden');setAuthUI(false);return false;}
+    $('signed-in-as').textContent=u.email||'';setAuthUI(true);await loadExams();return true;
+  }
+  async function loadExams(){
+    const {data,error}=await db.from('exams').select('*').order('created_at',{ascending:false});
+    if(error){message($('global-message'),'تعذر تحميل الامتحانات: '+error.message,'error');return;}
+    examRows=data||[];renderExamList();populateSubmissionExams();
+  }
+  function renderExamList(){
+    $('exam-list').innerHTML=examRows.length?examRows.map(e=>`<div class="exam-item"><div class="row"><strong>${esc(e.title)}</strong><span class="tag ${e.status==='published'?'green':e.status==='draft'?'gray':''}">${e.status==='published'?'منشور':e.status==='closed'?'مغلق':'مسودة'}</span></div><div class="muted">${(e.sections||[]).length} أقسام • ${esc(e.slug)}</div><div class="actions"><button class="btn small" data-edit="${esc(e.id)}">تعديل</button><button class="btn light small" data-clone="${esc(e.id)}">نسخ</button><button class="btn light small" data-view="${esc(e.id)}">الإجابات</button><button class="btn red small" data-delete="${esc(e.id)}">حذف</button></div></div>`).join(''):'<div class="notice">لا توجد امتحانات بعد. أنشئ امتحانًا جديدًا أو استورد النموذج الأول.</div>';
+    $('exam-list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(examRows.find(x=>x.id===b.dataset.edit)));
+    $('exam-list').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>openSubmissions(examRows.find(x=>x.id===b.dataset.view)));
+    $('exam-list').querySelectorAll('[data-clone]').forEach(b=>b.onclick=()=>cloneExam(examRows.find(x=>x.id===b.dataset.clone)));
+    $('exam-list').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteExam(b.dataset.delete));
+  }
+  function populateSubmissionExams(){const sel=$('submission-exam-select');const val=sel.value;sel.innerHTML='<option value="">اختر الامتحان</option>'+examRows.map(e=>`<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('');if(examRows.some(e=>e.id===val))sel.value=val;}
+  function openEditor(exam){draft=JSON.parse(JSON.stringify(exam));selectedExamId=exam.id;fillEditor();}
+  function createExam(){draft=blankExam();selectedExamId='';fillEditor();}
+  function cloneExam(exam){const copy=JSON.parse(JSON.stringify(exam));delete copy.id;copy.title=copy.title+' — نسخة';copy.slug=safeSlug(copy.slug+'-copy-'+Date.now().toString(36));copy.status='draft';copy.answer_key=copy.answer_key||{};draft=copy;selectedExamId='';fillEditor();message($('editor-message'),'تم إنشاء نسخة مسودة مستقلة. غيّر الاسم والرابط ثم احفظ.','success');}
+  function fillEditor(){
+    $('editor-empty').classList.add('hidden');$('editor-form').classList.remove('hidden');$('editor-heading').textContent=draft.id?'تعديل: '+draft.title:'إنشاء امتحان جديد';
+    for(const el of document.querySelectorAll('[data-meta]')){const k=el.dataset.meta;el.value=k==='open_at'||k==='close_at'?toLocal(draft[k]):(draft[k]??'');}
+    renderSections();hide($('editor-message'));
+  }
+  function renderSections(){
+    $('sections-editor').innerHTML=(draft.sections||[]).map((s,si)=>`<article class="section-editor" data-section="${si}"><div class="section-title"><strong>القسم ${si+1}</strong><button type="button" class="btn red small" data-remove-section="${si}">حذف القسم</button></div><div class="section-body">
+      <div class="field"><label>عنوان القسم</label><input data-sfield="title" data-si="${si}" value="${esc(s.title)}" placeholder="عنوان القسم"></div>
+      <div class="field"><label>التعليمات / وصف القسم</label><input data-sfield="instructions" data-si="${si}" value="${esc(s.instructions)}" placeholder="تعليمات الطالب"></div>
+      <div class="field"><label>نص القراءة أو النص المشترك (اختياري)</label><textarea data-sfield="passage" data-si="${si}" rows="4" placeholder="ضع نص القراءة أو القطعة هنا">${esc(s.passage)}</textarea></div>
+      <div class="row"><strong>أسئلة القسم (${(s.questions||[]).length})</strong><button class="btn light small" type="button" data-add-question="${si}">+ إضافة سؤال</button></div>
+      ${(s.questions||[]).map((q,qi)=>questionEditor(q,si,qi)).join('')}
+      </div></article>`).join('');
+    $('sections-editor').querySelectorAll('[data-remove-section]').forEach(b=>b.onclick=()=>{syncEditor();draft.sections.splice(Number(b.dataset.removeSection),1);renderSections();});
+    $('sections-editor').querySelectorAll('[data-add-question]').forEach(b=>b.onclick=()=>{syncEditor();const si=Number(b.dataset.addQuestion);draft.sections[si].questions.push({id:newId(),type:'short',prompt:'',placeholder:'',points:1,options:[]});renderSections();});
+  }
+  function questionEditor(q,si,qi){
+    const options=(q.options||[]).map(o=>o.text).join('\n');const key=(draft.answer_key||{})[q.id]||{};
+    return `<div class="question-editor" data-question="${si}-${qi}"><div class="row"><strong>سؤال ${qi+1}</strong><button class="btn red small" type="button" data-remove-question="${si}-${qi}">حذف السؤال</button></div>
+      <div class="question-grid"><div class="field"><label>نوع السؤال</label><select data-qfield="type" data-si="${si}" data-qi="${qi}"><option value="mcq" ${q.type==='mcq'?'selected':''}>اختيار من متعدد</option><option value="true_false" ${q.type==='true_false'?'selected':''}>صح / خطأ</option><option value="short" ${q.type==='short'?'selected':''}>إجابة قصيرة</option><option value="essay" ${q.type==='essay'?'selected':''}>مقالي / كتابة</option></select></div><div class="field"><label>الدرجة</label><input type="number" min="0" max="100" step="0.5" data-qfield="points" data-si="${si}" data-qi="${qi}" value="${esc(q.points??1)}"></div></div>
+      <div class="field"><label>نص السؤال</label><textarea rows="3" data-qfield="prompt" data-si="${si}" data-qi="${qi}" placeholder="اكتب السؤال هنا">${esc(q.prompt)}</textarea></div>
+      <div class="field"><label>الاختيارات (اختيار من متعدد فقط — كل اختيار في سطر)</label><textarea rows="3" data-qfield="options" data-si="${si}" data-qi="${qi}" placeholder="Choice A\nChoice B\nChoice C\nChoice D">${esc(options)}</textarea></div>
+      <div class="field"><label>نص مساعد / Placeholder</label><input data-qfield="placeholder" data-si="${si}" data-qi="${qi}" value="${esc(q.placeholder||'')}" placeholder="مثال: اكتب إجابتك هنا"></div>
+      <div class="field answer-key"><label>الإجابة النموذجية (خاصة بالمدرّس — لا تظهر للطالب)</label><input data-qfield="correctAnswer" data-si="${si}" data-qi="${qi}" value="${esc(typeof key==='string'?key:key.value||'')}" placeholder="اختيار: a أو نص الإجابة"></div>
+      <div class="field answer-key"><label>ملاحظات التصحيح / نقاط الإجابة (خاصة بالمدرّس)</label><textarea rows="2" data-qfield="explanation" data-si="${si}" data-qi="${qi}" placeholder="نقاط التصحيح أو ملاحظاتك">${esc(key.explanation||'')}</textarea></div>
+    </div>`;
+  }
+  function syncEditor(){
+    for(const el of document.querySelectorAll('[data-meta]')){const k=el.dataset.meta;draft[k]=(k==='duration_minutes'||k==='max_warnings')?Number(el.value||0):(k==='open_at'||k==='close_at'?isoOrNull(el.value):el.value.trim());}
+    for(const el of document.querySelectorAll('[data-sfield]')){draft.sections[Number(el.dataset.si)][el.dataset.sfield]=el.value;}
+    for(const el of document.querySelectorAll('[data-qfield]')){
+      const si=Number(el.dataset.si),qi=Number(el.dataset.qi),q=draft.sections[si].questions[qi],k=el.dataset.qfield;
+      if(k==='options'){const lines=el.value.split('\n').map(x=>x.trim()).filter(Boolean);q.options=lines.map((text,i)=>({value:String.fromCharCode(97+i),text}));}
+      else if(k==='correctAnswer'||k==='explanation'){const obj=typeof draft.answer_key[q.id]==='object'?draft.answer_key[q.id]:{value:draft.answer_key[q.id]||''};obj[k==='correctAnswer'?'value':'explanation']=el.value.trim();draft.answer_key[q.id]=obj;}
+      else q[k]=k==='points'?Number(el.value||0):el.value;
+    }
+    draft.slug=safeSlug(draft.slug);
+  }
+  $('sections-editor').addEventListener('click',e=>{const b=e.target.closest('[data-remove-question]');if(!b)return;syncEditor();const [si,qi]=b.dataset.removeQuestion.split('-').map(Number);const q=draft.sections[si].questions.splice(qi,1)[0];delete draft.answer_key[q.id];renderSections();});
+  function addSection(){syncEditor();draft.sections.push({id:'section_'+(draft.sections.length+1),title:'قسم جديد',instructions:'',passage:'',questions:[]});renderSections();}
+  $('add-section').onclick=addSection;$('add-section-bottom').onclick=addSection;
+  async function saveExam(){
+    if(!draft)return;syncEditor();if(!draft.title){message($('editor-message'),'اكتب اسم الامتحان أولًا.','error');return;}if(!draft.slug){message($('editor-message'),'أدخل رابطًا مختصرًا للامتحان.','error');return;}
+    const row={title:draft.title,slug:draft.slug,subtitle:draft.subtitle||'',course:draft.course||'',teacher_label:draft.teacher_label||'',status:draft.status,open_at:draft.open_at||null,close_at:draft.close_at||null,duration_minutes:Math.max(0,Number(draft.duration_minutes)||0),max_warnings:Math.max(1,Number(draft.max_warnings)||3),sections:draft.sections||[],answer_key:draft.answer_key||{},updated_at:new Date().toISOString()};
+    $('save-exam').disabled=true;
+    let result;
+    if(draft.id)result=await db.from('exams').update(row).eq('id',draft.id).select('*').single();
+    else result=await db.from('exams').insert({...row,created_by:user.id}).select('*').single();
+    $('save-exam').disabled=false;
+    if(result.error){message($('editor-message'),'فشل الحفظ: '+result.error.message,'error');return;}
+    draft=result.data;selectedExamId=draft.id;message($('editor-message'),'تم حفظ الامتحان. '+(draft.status==='published'?'رابط الطالب جاهز بعد نشر الموقع.':'الامتحان محفوظ كمسودة وغير ظاهر للطلاب.'),'success');await loadExams();
+  }
+  $('save-exam').onclick=saveExam;$('save-exam-bottom').onclick=saveExam;
+  $('new-exam').onclick=createExam;
+  async function deleteExam(id){const e=examRows.find(x=>x.id===id);if(!e||!confirm(`حذف الامتحان «${e.title}» وكل إجابات الطلاب المرتبطة به؟`))return;const {error}=await db.from('exams').delete().eq('id',id);if(error){message($('global-message'),'تعذر الحذف: '+error.message,'error');return;}if(draft?.id===id){draft=null;$('editor-form').classList.add('hidden');$('editor-empty').classList.remove('hidden');}await loadExams();}
+  $('import-template').onclick=async()=>{try{const response=await fetch('./data/unit-2-template.json');if(!response.ok)throw new Error('تعذر تحميل النموذج.');const data=await response.json();draft={...data,status:'draft',answer_key:{}};fillEditor();message($('editor-message'),'تم استيراد محتوى Unit 2 كنموذج قابل للتعديل. أدخل الإجابات النموذجية الخاصة بك ثم احفظه.','success');}catch(e){message($('global-message'),e.message,'error');}};
+  $('export-exam').onclick=()=>{if(!draft)return;syncEditor();const blob=new Blob([JSON.stringify(draft,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=(draft.slug||'exam')+'.json';a.click();URL.revokeObjectURL(u);};
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('exams-tab').classList.toggle('hidden',b.dataset.tab!=='exams-tab');$('submissions-tab').classList.toggle('hidden',b.dataset.tab!=='submissions-tab');});
+  async function openSubmissions(exam){document.querySelector('[data-tab="submissions-tab"]').click();$('submission-exam-select').value=exam.id;await loadSubmissions(exam.id);}
+  async function loadSubmissions(examId){
+    selectedExamId=examId;hide($('submission-detail'));$('submissions-list').innerHTML='<p class="muted">جارٍ التحميل...</p>';
+    if(!examId){$('submissions-list').innerHTML='<div class="notice">اختر امتحانًا لعرض الإجابات.</div>';return;}
+    const {data,error}=await db.from('exam_submissions').select('*').eq('exam_id',examId).order('created_at',{ascending:false});
+    if(error){$('submissions-list').innerHTML='';message($('global-message'),'تعذر تحميل الإجابات: '+error.message,'error');return;}
+    submissions=data||[];renderSubmissions();
+  }
+  function renderSubmissions(){
+    const reviewed=submissions.filter(x=>x.reviewed_at||x.grade!==null).length;$('sub-total').textContent=submissions.length;$('sub-reviewed').textContent=reviewed;$('sub-pending').textContent=submissions.length-reviewed;
+    const q=$('submission-search').value.trim().toLowerCase();const rows=submissions.filter(x=>!q||x.student_name.toLowerCase().includes(q)||x.student_phone.toLowerCase().includes(q));
+    $('submissions-list').innerHTML=rows.length?rows.map(x=>`<article class="sub-item"><div class="row"><div><strong>${esc(x.student_name)}</strong><div class="muted">${esc(x.student_phone)} • ${new Date(x.created_at).toLocaleString('ar-EG')}</div></div><div><span class="tag ${x.reviewed_at||x.grade!==null?'green':'gray'}">${x.reviewed_at||x.grade!==null?'تمت المراجعة':'بانتظار التصحيح'}</span> <button class="btn small" data-open-sub="${esc(x.id)}">فتح الإجابات</button></div></div><div class="muted">التنبيهات: ${x.security_warnings||0} • ${x.auto_submitted?'تسليم تلقائي':'تسليم عادي'} • الدرجة: ${x.grade??'—'}</div></article>`).join(''):'<div class="notice">لا توجد تسليمات لهذا الامتحان.</div>';
+    $('submissions-list').querySelectorAll('[data-open-sub]').forEach(b=>b.onclick=()=>openSubmission(submissions.find(x=>x.id===b.dataset.openSub)));
+  }
+  function openSubmission(row){
+    activeSubmission=row;const exam=examRows.find(x=>x.id===row.exam_id);const labels={};for(const s of (exam?.sections||[]))for(const q of (s.questions||[]))labels[q.id]=q;
+    const cards=Object.entries(row.answers||{}).map(([id,value])=>{const q=labels[id];const answer=typeof value==='object'?`الإجابة: ${value.value||'—'}\nالتبرير: ${value.justification||'—'}`:String(value??'—');const key=(exam?.answer_key||{})[id];return `<article class="answer-card"><strong>${esc(q?.prompt||id)}</strong><div class="answer-value">${esc(answer)}</div>${key?`<div class="muted" style="margin-top:7px">الإجابة النموذجية: ${esc(typeof key==='object'?key.value:key)} ${key.explanation?'• '+esc(key.explanation):''}</div>`:''}</article>`;}).join('');
+    $('submission-detail').innerHTML=`<div class="card" style="border:2px solid #e6b44d;margin-top:18px"><div class="row"><div><h3>${esc(row.student_name)}</h3><div class="muted">${esc(row.student_phone)} • ${new Date(row.created_at).toLocaleString('ar-EG')} • التنبيهات ${row.security_warnings||0}</div></div><button id="close-detail" class="btn light small">إغلاق</button></div><h3 style="margin-top:18px">إجابات الطالب</h3>${cards||'<div class="notice">لا توجد بيانات للإجابات.</div>'}<div class="editor-grid"><div class="field"><label>الدرجة</label><input id="grade-value" type="number" min="0" step="0.25" value="${row.grade??''}" placeholder="الدرجة"></div><div class="field"><label>ملاحظات التصحيح</label><textarea id="feedback-value" rows="3">${esc(row.teacher_feedback||'')}</textarea></div></div><button id="save-review" class="btn gold">حفظ التصحيح</button><span id="review-message" class="muted" style="margin-right:10px"></span></div>`;
+    $('submission-detail').classList.remove('hidden');$('close-detail').onclick=()=>hide($('submission-detail'));$('save-review').onclick=saveReview;
+  }
+  async function saveReview(){const grade=$('grade-value').value.trim();const feedback=$('feedback-value').value.trim();const patch={grade:grade===''?null:Number(grade),teacher_feedback:feedback,reviewed_at:new Date().toISOString()};const {error}=await db.from('exam_submissions').update(patch).eq('id',activeSubmission.id);if(error){$('review-message').textContent='تعذر الحفظ: '+error.message;return;}Object.assign(activeSubmission,patch);$('review-message').textContent='تم حفظ التصحيح.';await loadSubmissions(selectedExamId);openSubmission(activeSubmission);}
+  $('submission-exam-select').onchange=()=>loadSubmissions($('submission-exam-select').value);$('refresh-submissions').onclick=()=>loadSubmissions($('submission-exam-select').value);$('submission-search').oninput=renderSubmissions;
+  $('export-submissions').onclick=()=>{const blob=new Blob([JSON.stringify(submissions,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='exam-submissions.json';a.click();URL.revokeObjectURL(u);};
+  $('login-form').onsubmit=async e=>{e.preventDefault();hide($('login-message'));if(!db){message($('login-message'),'إعداد Supabase غير مكتمل.','error');return;}const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){message($('login-message'),'فشل تسجيل الدخول: '+error.message,'error');return;}await checkTeacher();};
+  $('sign-out').onclick=async()=>{await db.auth.signOut();user=null;setAuthUI(false);};
+  $('submission-search').value='';
+  if(!db){message($('global-message'),'إعداد Supabase غير مكتمل. راجع README.md.','error');}else checkTeacher();
+})();
+</script>
+</body></html>
