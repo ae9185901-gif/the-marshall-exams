@@ -4,10 +4,62 @@
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#111827"/>
   <title>The Marshall | لوحة المدرّس</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root{--ink:#111827;--muted:#64748b;--gold:#f3b43f;--line:#e2e8f0;--bg:#f3f5f7;--white:#fff;--green:#047857;--red:#b91c1c}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{width:min(1180px,calc(100% - 30px));margin:0 auto}.top{background:#111827;color:#fff;padding:17px 0;border-bottom:4px solid var(--gold)}.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}.brand small{display:block;color:#cbd5e1;font-size:12px}.brand strong{font-size:19px}.top-actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:800;background:var(--ink);color:white}.btn.gold{background:var(--gold);color:#111827}.btn.light{background:#eef2f7;color:#111827}.btn.red{background:#fee2e2;color:#991b1b}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}.hero{margin:24px 0;background:linear-gradient(125deg,#111827,#293548);color:white;padding:23px 26px;border-radius:18px}.hero h1{margin:0;font-size:27px}.hero p{margin:3px 0 0;color:#cbd5e1}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #0f172a08;margin-bottom:16px}.card h2,.card h3{margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.notice{padding:12px 14px;border-radius:11px;background:#eff6ff;color:#1e40af;font-size:13px;margin:12px 0}.error{background:#fef2f2;color:#991b1b}.success{background:#ecfdf5;color:#065f46}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;font-weight:850;color:#334155}.field input,.field textarea,.field select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px;background:#fff;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#d39a2f;box-shadow:0 0 0 3px #f3b43f25}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}.exam-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.exam-item strong{display:block}.tag{display:inline-block;background:#fef3c7;color:#854d0e;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800}.tag.green{background:#dcfce7;color:#166534}.tag.gray{background:#e2e8f0;color:#334155}.exam-item .actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.tab{background:#e2e8f0;color:#334155;border:0;border-radius:9px;padding:8px 12px;font-weight:800}.tab.active{background:#111827;color:white}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.section-editor{border:1px solid #dbe2ea;border-radius:14px;margin:14px 0;overflow:hidden}.section-title{background:#f8fafc;padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.section-body{padding:13px}.question-editor{border:1px dashed #cbd5e1;border-radius:11px;padding:12px;margin:12px 0;background:#fcfcfd}.answer-key{background:#fffbeb;border-color:#f2d18b}.question-grid{display:grid;grid-template-columns:1fr 150px;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}.stat strong{font-size:25px;display:block}.sub-item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;background:white}.answer-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.answer-card p{white-space:pre-wrap;margin:5px 0}.answer-value{background:#f8fafc;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
     @media(max-width:850px){.layout{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.question-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+  
+    /* Marshall exam authoring — mirrors the original navy/gold student paper. */
+    .builder-hero{background:linear-gradient(135deg,#111827,#1f2937 65%,#111827);color:#fff;border-radius:22px;padding:24px 26px;margin:18px 0 20px;border-top:4px solid #f59e0b;box-shadow:0 12px 28px #0f172a18}
+    .builder-hero .eyebrow{color:#fbbf24;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .builder-hero h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,3vw,29px);margin:8px 0 4px;color:#fff}
+    .builder-hero p{color:#cbd5e1;margin:0;font-size:13px}
+    .builder-panel{border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin:16px 0;background:#fff;box-shadow:0 7px 22px #0f172a08}
+    .builder-panel-heading{display:flex;align-items:center;gap:10px;font-weight:900;margin:0 0 13px;color:#111827;font-size:15px}
+    .builder-panel-heading:before{content:"";width:5px;height:23px;border-radius:9px;background:#f59e0b;display:inline-block}
+    .builder-panel-subtitle{font-size:12px;color:#64748b;margin:-8px 0 14px}
+    .section-editor{border:1px solid #dbe2ea;border-radius:16px;margin:17px 0;overflow:hidden;background:#fff;box-shadow:0 6px 18px #0f172a0a}
+    .section-title{background:linear-gradient(115deg,#111827,#293548);color:#fff;padding:13px 15px;border-bottom:4px solid #f59e0b}
+    .section-title strong{font-size:14px;letter-spacing:.02em}
+    .section-body{padding:16px;background:#fff}
+    .question-editor{border:1px solid #e2e8f0;border-right:4px solid #d97706;border-radius:13px;padding:14px;margin:14px 0;background:#fbfcfe}
+    .question-editor>.row{padding-bottom:9px;border-bottom:1px solid #e5e7eb;margin-bottom:8px}
+    .question-editor>.row strong{color:#111827;font-size:13px}
+    .question-grid{grid-template-columns:minmax(0,1fr) 130px}
+    .field.answer-key{background:#fffbeb;border:1px solid #f3d38e;border-radius:11px;padding:10px 12px}
+    .field.answer-key label{color:#92400e}
+    .preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:13px 15px;border:1px solid #ead9b7;border-radius:13px;background:#fffbeb}
+    .preview-head strong{color:#713f12}
+    .preview-head span{color:#92400e;font-size:11px}
+    .exam-preview{border:1px solid #dbe2ea;border-radius:20px;padding:15px;background:#f8fafc;margin:12px 0 18px}
+    .preview-cover{background:linear-gradient(135deg,#111827,#293548 70%,#111827);border-radius:18px;color:#fff;text-align:center;padding:25px 18px;border-top:4px solid #f59e0b;box-shadow:0 8px 20px #0f172a18}
+    .preview-cover .brandline{display:inline-block;background:#f59e0b22;border:1px solid #fbbf244d;color:#fcd34d;border-radius:99px;padding:5px 12px;font-size:10px;font-weight:900;letter-spacing:.1em}
+    .preview-cover h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(21px,3vw,29px);margin:13px 0 4px;color:#fff}
+    .preview-cover p{color:#fbbf24;font-size:13px;font-weight:800;margin:0}
+    .preview-rules{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:15px;margin:14px 0}
+    .preview-rules h4{font-size:12px;font-weight:900;letter-spacing:.05em;margin:0 0 8px;color:#111827}
+    .preview-rules ul{margin:0;padding-right:19px;color:#64748b;font-size:12px;line-height:1.9}
+    .preview-section{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:15px;margin:13px 0}
+    .preview-section-head{display:flex;align-items:flex-start;gap:11px;border-bottom:1px solid #e5e7eb;padding-bottom:11px;margin-bottom:10px}
+    .preview-section-no{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#111827;color:#fbbf24;font-weight:900}
+    .preview-section h4{font-size:15px;margin:0 0 3px;color:#111827}
+    .preview-section .subline{font-size:11px;color:#64748b;margin:0}
+    .preview-passage{background:#fffbeb;border-right:4px solid #f59e0b;padding:12px;border-radius:10px;white-space:pre-wrap;font-size:13px;margin:10px 0 12px;color:#374151;line-height:1.8}
+    .preview-q{padding:12px 0;border-bottom:1px solid #eef0f3}
+    .preview-q:last-child{border-bottom:0}
+    .preview-q>strong{display:block;font-size:13px;white-space:pre-wrap;margin-bottom:8px;color:#1f2937}
+    .preview-option{display:flex;gap:9px;align-items:flex-start;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff;font-size:12px;color:#475569}
+    .preview-option b{color:#d97706}
+    .preview-input{height:38px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;padding:8px 10px;color:#94a3b8;font-size:12px}
+    .preview-input.long{height:88px}
+    .preview-chip{display:inline-flex;border-radius:99px;background:#fef3c7;color:#92400e;padding:3px 9px;font-size:10px;font-weight:900;margin-top:6px}
+    .builder-hint{font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:10px 12px;margin:10px 0}
+    #new-exam,#import-template{display:none}
+    @media(max-width:650px){.builder-hero{padding:19px}.builder-panel{padding:13px}.section-body{padding:11px}.question-grid{grid-template-columns:1fr}.exam-preview{padding:9px}}
+
   </style>
 </head>
 <body>
@@ -19,11 +71,18 @@
   <section id="dashboard" class="hidden">
     <div class="tabs"><button class="tab active" data-tab="exams-tab">إدارة الامتحانات</button><button class="tab" data-tab="submissions-tab">إجابات الطلاب</button></div>
     <div id="exams-tab" class="layout">
-      <aside class="card"><div class="row"><div><h2>امتحاناتي</h2><div class="muted">كل امتحان مستقل بإجاباته.</div></div><button id="new-exam" class="btn gold small">+ جديد</button></div><button id="import-template" class="btn light" style="width:100%;margin-top:12px">استيراد نموذج Unit 2</button><div id="exam-list" class="list"></div></aside>
+      <aside class="card"><div class="row"><div><h2>امتحاناتي</h2><div class="muted">كل امتحان مستقل بإجاباته.</div></div><button id="new-exam" class="btn gold small hidden">+ إضافة امتحان</button></div><button id="import-template" class="btn light hidden" style="width:100%;margin-top:12px">استيراد نموذج Unit 2</button><div class="builder-hint">أدوات إنشاء الامتحانات تظهر بعد تسجيل دخول المدرّس فقط.</div><div id="exam-list" class="list"></div></aside>
       <section class="card" id="editor-card"><div class="row"><div><h2 id="editor-heading">محرّر الامتحان</h2><div class="muted">التعديلات تُحفظ في قاعدة البيانات، ولا تظهر للطلاب قبل النشر.</div></div><div class="row"><button id="export-exam" class="btn light small">تصدير JSON</button><button id="save-exam" class="btn gold">حفظ الامتحان</button></div></div>
         <div id="editor-empty" class="notice">اختر امتحانًا من القائمة أو اضغط «جديد» لإنشاء امتحان.</div>
         <div id="editor-form" class="hidden">
-          <div class="editor-grid">
+          <div class="builder-hero">
+            <div class="eyebrow">THE MARSHALL • ACADEMIC ASSESSMENT BUILDER</div>
+            <h3 id="builder-title">إنشاء ورقة امتحان جديدة</h3>
+            <p>نسّق ورقة الطالب بنفس تصميم The Marshall: غلاف كحلي وذهبي، تعليمات واضحة، ثم أقسام مرقّمة ونصوص وأسئلة.</p>
+          </div>
+          <div class="builder-panel">
+            <div class="builder-panel-heading">بيانات ورقة الامتحان</div>
+            <div class="editor-grid">
             <div class="field"><label>اسم الامتحان</label><input data-meta="title" required placeholder="اسم الامتحان"></div>
             <div class="field"><label>الرابط المختصر (Slug)</label><input data-meta="slug" placeholder="unit-1-exam"></div>
             <div class="field"><label>الوصف / العنوان الفرعي</label><input data-meta="subtitle"></div>
@@ -34,11 +93,18 @@
             <div class="field"><label>موعد الإغلاق</label><input data-meta="close_at" type="datetime-local"></div>
             <div class="field"><label>مدة الامتحان بالدقائق (0 = بدون مؤقّت)</label><input data-meta="duration_minutes" type="number" min="0" max="600"></div>
             <div class="field"><label>عدد تنبيهات مغادرة الصفحة قبل التسليم التلقائي</label><input data-meta="max_warnings" type="number" min="1" max="10"></div>
+            </div>
           </div>
-          <div class="row" style="margin-top:20px"><div><h3 style="margin:0">الأقسام والأسئلة</h3><div class="muted">أضف نص القراءة أو التعليمات، ثم أضف الأسئلة وأنواعها.</div></div><button id="add-section" class="btn light">+ إضافة قسم</button></div>
-          <div id="sections-editor"></div>
-          <div class="row" style="margin-top:15px"><button id="add-section-bottom" class="btn light">+ إضافة قسم</button><button id="save-exam-bottom" class="btn gold">حفظ الامتحان</button></div>
-          <div id="editor-message" class="notice hidden"></div>
+          <div class="builder-panel">
+            <div class="row"><div><div class="builder-panel-heading" style="margin-bottom:4px">بناء أقسام الامتحان والأسئلة</div><div class="builder-panel-subtitle">كل قسم هنا سيظهر للطالب كجزء مستقل من ورقة الامتحان الأصلية.</div></div><button id="add-section" class="btn gold small">+ إضافة قسم</button></div>
+            <div id="sections-editor"></div>
+            <div class="row" style="margin-top:15px"><button id="add-section-bottom" class="btn light">+ إضافة قسم</button><button id="save-exam-bottom" class="btn gold">حفظ الامتحان</button></div>
+            <div id="editor-message" class="notice hidden"></div>
+          </div>
+          <div class="builder-panel">
+            <div class="preview-head"><strong>معاينة ورقة الطالب</strong><span>تتحدث تلقائيًا أثناء تعديل الأسئلة والنصوص</span></div>
+            <div id="exam-preview" class="exam-preview"></div>
+          </div>
         </div>
       </section>
     </div>
@@ -62,7 +128,7 @@
   const isoOrNull=v=>v?new Date(v).toISOString():null;
   function blankExam(){return {title:'امتحان جديد',slug:'new-exam-'+Date.now().toString(36),subtitle:'',course:'English Language',teacher_label:'The Marshall',status:'draft',open_at:'',close_at:'',duration_minutes:60,max_warnings:3,sections:[],answer_key:{}};}
   function newId(){seq++;return 'q_'+Date.now().toString(36)+'_'+seq;}
-  function setAuthUI(on){$('login-card').classList.toggle('hidden',on);$('dashboard').classList.toggle('hidden',!on);$('sign-out').classList.toggle('hidden',!on);}
+  function setAuthUI(on){$('login-card').classList.toggle('hidden',on);$('dashboard').classList.toggle('hidden',!on);$('sign-out').classList.toggle('hidden',!on);$('new-exam').classList.toggle('hidden',!on);$('import-template').classList.toggle('hidden',!on);}
   async function checkTeacher(){
     const {data:{user:u}}=await db.auth.getUser();if(!u){setAuthUI(false);return false;}user=u;
     const {data,error}=await db.from('exam_teachers').select('user_id').eq('user_id',u.id).maybeSingle();
@@ -86,9 +152,9 @@
   function createExam(){draft=blankExam();selectedExamId='';fillEditor();}
   function cloneExam(exam){const copy=JSON.parse(JSON.stringify(exam));delete copy.id;copy.title=copy.title+' — نسخة';copy.slug=safeSlug(copy.slug+'-copy-'+Date.now().toString(36));copy.status='draft';copy.answer_key=copy.answer_key||{};draft=copy;selectedExamId='';fillEditor();message($('editor-message'),'تم إنشاء نسخة مسودة مستقلة. غيّر الاسم والرابط ثم احفظ.','success');}
   function fillEditor(){
-    $('editor-empty').classList.add('hidden');$('editor-form').classList.remove('hidden');$('editor-heading').textContent=draft.id?'تعديل: '+draft.title:'إنشاء امتحان جديد';
+    $('editor-empty').classList.add('hidden');$('editor-form').classList.remove('hidden');$('editor-heading').textContent=draft.id?'تعديل: '+draft.title:'إنشاء امتحان جديد';$('builder-title').textContent=draft.id?'تعديل ورقة الامتحان':'إنشاء ورقة امتحان جديدة';
     for(const el of document.querySelectorAll('[data-meta]')){const k=el.dataset.meta;el.value=k==='open_at'||k==='close_at'?toLocal(draft[k]):(draft[k]??'');}
-    renderSections();hide($('editor-message'));
+    renderSections();renderExamPreview();hide($('editor-message'));
   }
   function renderSections(){
     $('sections-editor').innerHTML=(draft.sections||[]).map((s,si)=>`<article class="section-editor" data-section="${si}"><div class="section-title"><strong>القسم ${si+1}</strong><button type="button" class="btn red small" data-remove-section="${si}">حذف القسم</button></div><div class="section-body">
@@ -100,7 +166,43 @@
       </div></article>`).join('');
     $('sections-editor').querySelectorAll('[data-remove-section]').forEach(b=>b.onclick=()=>{syncEditor();draft.sections.splice(Number(b.dataset.removeSection),1);renderSections();});
     $('sections-editor').querySelectorAll('[data-add-question]').forEach(b=>b.onclick=()=>{syncEditor();const si=Number(b.dataset.addQuestion);draft.sections[si].questions.push({id:newId(),type:'short',prompt:'',placeholder:'',points:1,options:[]});renderSections();});
+    renderExamPreview();
   }
+  function renderExamPreview(){
+    const box=$('exam-preview');if(!box||!draft)return;
+    const value=function(k){return document.querySelector('[data-meta="'+k+'"]')?.value||draft[k]||'';};
+    const title=value('title')||'عنوان الامتحان';
+    const subtitle=value('subtitle')||'Honors Exam • Academic Assessment';
+    const course=value('course')||'English Language';
+    const teacher=value('teacher_label')||'The Marshall';
+    const sections=draft.sections||[];
+    const sectionHTML=sections.map(function(section,si){
+      const qs=(section.questions||[]).map(function(q,qi){
+        let answer='';
+        if(q.type==='mcq'){
+          const opts=(q.options||[]).map(function(o,oi){return '<div class="preview-option"><b>'+String.fromCharCode(65+oi)+')</b><span>'+esc(o.text)+'</span></div>';}).join('');
+          answer=opts||'<div class="builder-hint">لم تتم إضافة اختيارات بعد.</div>';
+        }else if(q.type==='true_false'){
+          answer='<div class="preview-option"><b>◯</b><span>True / صح</span></div><div class="preview-option"><b>◯</b><span>False / خطأ</span></div>'+(q.requiresJustification?'<div class="preview-input long" style="margin-top:7px">Justification / التبرير</div>':'');
+        }else if(q.type==='essay'){
+          answer='<div class="preview-input long">مساحة كتابة الإجابة المقالية</div>';
+        }else{
+          answer='<div class="preview-input">مساحة كتابة الإجابة</div>';
+        }
+        const words=q.minWords||q.maxWords?'<div class="preview-chip">عدد الكلمات: '+esc(q.minWords||0)+' – '+esc(q.maxWords||'—')+'</div>':'';
+        return '<div class="preview-q"><strong>'+(qi+1)+'. '+esc(q.prompt||'نص السؤال سيظهر هنا')+'</strong>'+answer+words+'</div>';
+      }).join('');
+      return '<article class="preview-section"><div class="preview-section-head"><div class="preview-section-no">'+(si+1)+'</div><div><h4>'+esc(section.title||'عنوان القسم')+'</h4><p class="subline">'+esc(section.instructions||'')+'</p></div></div>'+(section.passage?'<div class="preview-passage">'+esc(section.passage)+'</div>':'')+(qs||'<div class="builder-hint">أضف سؤالًا لهذا القسم ليظهر في المعاينة.</div>')+'</article>';
+    }).join('');
+    const questionTotal=sections.reduce(function(n,x){return n+(x.questions||[]).length;},0);
+    const duration=Number(value('duration_minutes'))||0;
+    box.innerHTML='<div class="preview-cover"><span class="brandline">THE MARSHALL • ENGLISH LANGUAGE</span><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p><div style="color:#cbd5e1;font-size:11px;margin-top:10px">'+esc(course)+' • '+esc(teacher)+'</div></div>'+
+      '<div class="preview-rules"><h4>OFFICIAL EXAM RULES & ACADEMIC INTEGRITY</h4><ul><li>اقرأ التعليمات ونصوص القراءة بعناية قبل الإجابة.</li><li>أجب عن جميع الأسئلة ثم راجع إجاباتك قبل التسليم.</li><li>لا تظهر الدرجات فور التسليم؛ يراجع المدرّس الإجابات أولًا.</li><li>عدد الأقسام: '+sections.length+' • عدد الأسئلة: '+questionTotal+' • المدة: '+(duration?duration+' دقيقة':'غير محددة')+'</li></ul></div>'+
+      (sectionHTML||'<div class="builder-hint">أضف قسمًا واحدًا على الأقل لبدء تصميم ورقة الامتحان.</div>')+
+      '<div style="text-align:center;background:#111827;color:#fbbf24;border-radius:12px;padding:12px;font-size:12px;font-weight:800;margin-top:14px">THE MARSHALL • '+esc(teacher)+'</div>';
+  }
+  $('editor-form').addEventListener('input',function(){if(draft){syncEditor();renderExamPreview();}});
+  $('editor-form').addEventListener('change',function(){if(draft){syncEditor();renderExamPreview();}});
   function questionEditor(q,si,qi){
     const options=(q.options||[]).map(o=>o.text).join('\n');const key=(draft.answer_key||{})[q.id]||{};
     return `<div class="question-editor" data-question="${si}-${qi}"><div class="row"><strong>سؤال ${qi+1}</strong><button class="btn red small" type="button" data-remove-question="${si}-${qi}">حذف السؤال</button></div>
@@ -119,7 +221,8 @@
       const si=Number(el.dataset.si),qi=Number(el.dataset.qi),q=draft.sections[si].questions[qi],k=el.dataset.qfield;
       if(k==='options'){const lines=el.value.split('\n').map(x=>x.trim()).filter(Boolean);q.options=lines.map((text,i)=>({value:String.fromCharCode(97+i),text}));}
       else if(k==='correctAnswer'||k==='explanation'){const obj=typeof draft.answer_key[q.id]==='object'?draft.answer_key[q.id]:{value:draft.answer_key[q.id]||''};obj[k==='correctAnswer'?'value':'explanation']=el.value.trim();draft.answer_key[q.id]=obj;}
-      else q[k]=k==='points'?Number(el.value||0):el.value;
+      else if(k==='points')q[k]=Number(el.value||0);
+      else q[k]=el.value;
     }
     draft.slug=safeSlug(draft.slug);
   }
