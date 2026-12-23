@@ -1,6 +1,6 @@
 {
   "project": "The Marshall — Multi-Exam Platform",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "student_page": "index.html",
   "teacher_dashboard": "teacher.html",
   "database_setup": "supabase-schema.sql",
@@ -8,5 +8,8 @@
   "hosting": "GitHub Pages via GitHub Actions",
   "backend": "Supabase",
   "exam_authoring": "Teacher dashboard",
-  "supports_multiple_exams": true
+  "supports_multiple_exams": true,
+  "exam_builder_preview": "The Marshall original navy-and-gold exam paper styling",
+  "teacher_only_exam_creation": true,
+  "supabase_public_key": "publishable"
 }
