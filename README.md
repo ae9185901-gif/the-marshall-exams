@@ -16,7 +16,7 @@
 1. أنشئ مشروعًا جديدًا من [Supabase](https://supabase.com/).
 2. افتح **SQL Editor** وشغّل محتوى `supabase-schema.sql` بالكامل.
 3. من **Project Settings → API** انسخ **Project URL** و **anon / publishable key**.
-4. افتح `supabase-config.js` وضع القيم مكان `PASTE_YOUR_SUPABASE_PROJECT_URL_HERE` و`PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE`.
+4. افتح `supabase-config.js` وضع القيم مكان `PASTE_YOUR_SUPABASE_PROJECT_URL_HERE` و`PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE`.
 5. لا تستخدم مفتاح `service_role` أو أي secret key في ملفات الموقع أو GitHub.
 
 ## 2. تفعيل حساب المدرّس
