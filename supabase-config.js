@@ -9,51 +9,50 @@
     !SUPABASE_URL.includes('PASTE_') &&
     SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
 
-  function hasSdk() {
-    return !!(window.supabase && typeof window.supabase.createClient === 'function');
-  }
-
-  function loadSdk(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.crossOrigin = 'anonymous';
-      script.onload = () => hasSdk()
-        ? resolve()
-        : reject(new Error('تم تحميل الملف لكن مكتبة Supabase لم تظهر.'));
-      script.onerror = () => reject(new Error('فشل تحميل المكتبة من ' + new URL(src).hostname));
-      document.head.appendChild(script);
-    });
-  }
-
   window.marshallSupabase = null;
   window.marshallSupabaseReady = (async () => {
     if (!validConfig) {
       throw new Error('بيانات رابط المشروع أو Publishable Key غير مكتملة.');
     }
 
-    const cdnSources = [
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js',
-      'https://unpkg.com/@supabase/supabase-js@2.121.0/dist/umd/supabase.js',
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+    // Use the documented ES module build instead of relying on a CDN-specific
+    // UMD global. Some browser/CDN combinations do not expose window.supabase.
+    const moduleSources = [
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
+      'https://esm.sh/@supabase/supabase-js@2'
     ];
 
+    let sdk = null;
     let lastError = null;
-    for (const src of cdnSources) {
-      if (hasSdk()) break;
-      try { await loadSdk(src); }
-      catch (error) { lastError = error; }
+    for (const source of moduleSources) {
+      try {
+        sdk = await import(source);
+        if (sdk && typeof sdk.createClient === 'function') break;
+        sdk = null;
+        lastError = new Error('ملف Supabase الذي تم تحميله لا يحتوي على createClient.');
+      } catch (error) {
+        lastError = error;
+        sdk = null;
+      }
     }
 
-    if (!hasSdk()) {
-      throw new Error('تعذر تحميل مكتبة Supabase من مصادرها الاحتياطية. تحقق من اتصال الإنترنت أو جرّب تعطيل مانع الإعلانات مؤقتًا.' + (lastError ? ' (' + lastError.message + ')' : ''));
+    if (!sdk || typeof sdk.createClient !== 'function') {
+      throw new Error(
+        'تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت أو إعدادات حجب CDN.' +
+        (lastError && lastError.message ? ' (' + lastError.message + ')' : '')
+      );
     }
 
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    if (!client || !client.auth || typeof client.from !== 'function') {
+      throw new Error('تم تحميل مكتبة Supabase لكن لم يتم إنشاء عميل صالح (auth/from غير متاحين).');
+    }
+
     window.marshallSupabase = client;
     return client;
   })();
 
+  // Keep initialization errors visible to the page without an unhandled rejection.
   window.marshallSupabaseReady.catch(error => {
     window.marshallSupabaseError = error;
     console.error('[The Marshall] Supabase initialization failed:', error);
