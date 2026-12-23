@@ -29,10 +29,22 @@ jobs:
           const vm = require('vm');
           for (const file of ['index.html', 'teacher.html']) {
             const html = fs.readFileSync(file, 'utf8');
-            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
-              .map(match => match[1]).filter(source => source.trim());
-            scripts.forEach((source, index) => new vm.Script(source, { filename: file + ':inline-' + index }));
-            console.log(file + ': ' + scripts.length + ' inline script(s) parsed');
+            let cursor = 0;
+            let count = 0;
+            while (true) {
+              const open = html.indexOf('<script', cursor);
+              if (open < 0) break;
+              const bodyStart = html.indexOf('>', open) + 1;
+              const close = html.indexOf('</script>', bodyStart);
+              if (bodyStart < 1 || close < 0) throw new Error('Broken script tag in ' + file);
+              const source = html.slice(bodyStart, close);
+              if (source.trim()) {
+                new vm.Script(source, { filename: file + ':inline-' + count });
+                count++;
+              }
+              cursor = close + 9;
+            }
+            console.log(file + ': ' + count + ' inline script(s) parsed');
           }
           new vm.Script(fs.readFileSync('supabase-config.js', 'utf8'), { filename: 'supabase-config.js' });
           console.log('Supabase config JavaScript parsed');
