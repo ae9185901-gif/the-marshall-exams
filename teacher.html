@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#111827"/>
   <title>The Marshall | لوحة المدرّس</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+  <script src="./supabase-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -117,7 +117,7 @@
 <footer class="footer">© The Marshall • لوحة إدارة الامتحانات</footer>
 <script>
 (() => {
-  const $=id=>document.getElementById(id), db=window.marshallSupabase||null;
+  const $=id=>document.getElementById(id); let db=window.marshallSupabase||null;
   let user=null, examRows=[], draft=null, submissions=[], activeSubmission=null, seq=0, selectedExamId='';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeSlug=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'new-exam';
@@ -268,10 +268,27 @@
   async function saveReview(){const grade=$('grade-value').value.trim();const feedback=$('feedback-value').value.trim();const patch={grade:grade===''?null:Number(grade),teacher_feedback:feedback,reviewed_at:new Date().toISOString()};const {error}=await db.from('exam_submissions').update(patch).eq('id',activeSubmission.id);if(error){$('review-message').textContent='تعذر الحفظ: '+error.message;return;}Object.assign(activeSubmission,patch);$('review-message').textContent='تم حفظ التصحيح.';await loadSubmissions(selectedExamId);openSubmission(activeSubmission);}
   $('submission-exam-select').onchange=()=>loadSubmissions($('submission-exam-select').value);$('refresh-submissions').onclick=()=>loadSubmissions($('submission-exam-select').value);$('submission-search').oninput=renderSubmissions;
   $('export-submissions').onclick=()=>{const blob=new Blob([JSON.stringify(submissions,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='exam-submissions.json';a.click();URL.revokeObjectURL(u);};
-  $('login-form').onsubmit=async e=>{e.preventDefault();hide($('login-message'));if(!db){message($('login-message'),'إعداد Supabase غير مكتمل.','error');return;}const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){message($('login-message'),'فشل تسجيل الدخول: '+error.message,'error');return;}await checkTeacher();};
+  $('login-form').onsubmit=async e=>{
+    e.preventDefault();hide($('login-message'));
+    if(!db){
+      try { db=await window.marshallSupabaseReady; }
+      catch(error){message($('login-message'),'تعذر الاتصال بـ Supabase: '+(error.message||'أعد تحميل الصفحة.'),'error');return;}
+    }
+    const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+    if(error){message($('login-message'),'فشل تسجيل الدخول: '+error.message,'error');return;}
+    await checkTeacher();
+  };
   $('sign-out').onclick=async()=>{await db.auth.signOut();user=null;setAuthUI(false);};
   $('submission-search').value='';
-  if(!db){message($('global-message'),'إعداد Supabase غير مكتمل. راجع README.md.','error');}else checkTeacher();
+  (async()=>{
+    try {
+      if(!db) db=await window.marshallSupabaseReady;
+      await checkTeacher();
+    } catch(error) {
+      message($('global-message'),'تعذر تشغيل اتصال Supabase: '+(error.message||'أعد تحميل الصفحة بعد التأكد من الإنترنت.'),'error');
+      setAuthUI(false);
+    }
+  })();
 })();
 </script>
 </body></html>
