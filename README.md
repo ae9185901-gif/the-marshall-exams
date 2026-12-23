@@ -15,9 +15,9 @@
 
 1. أنشئ مشروعًا جديدًا من [Supabase](https://supabase.com/).
 2. افتح **SQL Editor** وشغّل محتوى `supabase-schema.sql` بالكامل.
-3. من **Project Settings → API** انسخ **Project URL** و **anon / publishable key**.
+3. افتح نافذة **Connect** في مشروعك أو **Settings → API Keys** وانسخ **Project URL** و **Publishable key** الذي يبدأ عادةً بـ `sb_publishable_`. لا تستخدم Secret key داخل المتصفح.
 4. افتح `supabase-config.js` وضع القيم مكان `PASTE_YOUR_SUPABASE_PROJECT_URL_HERE` و`PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE`.
-5. لا تستخدم مفتاح `service_role` أو أي secret key في ملفات الموقع أو GitHub.
+5. لا تضع مفتاح `secret` أو `service_role` في ملفات الموقع أو GitHub؛ مفتاح المتصفح المسموح هو `publishable` فقط. سيحمي Row Level Security جداول الإجابات والإجابات النموذجية.
 
 ## 2. تفعيل حساب المدرّس
 
