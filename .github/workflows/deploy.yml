@@ -21,6 +21,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate HTML inline JavaScript
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const vm = require('vm');
+          for (const file of ['index.html', 'teacher.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+              .map(match => match[1]).filter(source => source.trim());
+            scripts.forEach((source, index) => new vm.Script(source, { filename: file + ':inline-' + index }));
+            console.log(file + ': ' + scripts.length + ' inline script(s) parsed');
+          }
+          new vm.Script(fs.readFileSync('supabase-config.js', 'utf8'), { filename: 'supabase-config.js' });
+          console.log('Supabase config JavaScript parsed');
+          NODE
+
       - name: Restore editable project files on first deployment
         shell: bash
         run: |
